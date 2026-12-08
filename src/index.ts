@@ -144,6 +144,15 @@ export type {
 } from './components/BusinessSiteHero'
 
 export { BusinessSiteServices } from './components/BusinessSiteServices'
+export { BusinessSiteLocations } from './components/BusinessSiteLocations'
+export type {
+  BusinessSiteLocation,
+  BusinessSiteLocationLink,
+  BusinessSiteLocationPhone,
+  BusinessSiteLocationRating,
+  BusinessSiteLocationsAppearance,
+  BusinessSiteLocationsProps,
+} from './components/BusinessSiteLocations'
 export { BusinessSiteCta } from './components/BusinessSiteCta'
 export { BusinessSiteContactForm } from './components/BusinessSiteContactForm'
 export type {
