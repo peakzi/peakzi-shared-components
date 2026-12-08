@@ -19,7 +19,7 @@ describe('BusinessSiteLocations', () => {
     const { container } = render(<BusinessSiteLocations locations={locations} title="Our locations" />)
     expect(screen.getByRole('region', { name: 'Our locations' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View Centerville — Centerville, OH' })).toHaveAttribute('href', '/centerville/?domain=localhost%3A3001')
-    expect(screen.getByRole('link', { name: 'Call Centerville, OH at (937) 555-0101' })).toHaveAttribute('href', 'tel:+19375550101')
+    expect(screen.getByRole('link', { name: /Call \(937\) 555-0101.*Centerville, OH/ })).toHaveAttribute('href', 'tel:+19375550101')
     expect(screen.getByRole('link', { name: 'Book online — Centerville, OH' })).toHaveAttribute('rel', 'noopener noreferrer')
     expect(container.querySelector('a a')).toBeNull()
     expect(html).toContain('href="/centerville/?domain=localhost%3A3001"')

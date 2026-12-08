@@ -228,16 +228,37 @@
     --pz-business-locations-gap: var(--space-3);
     --pz-business-locations-card-padding: var(--space-4);
     --pz-business-locations-content-gap: var(--space-3);
-    --pz-business-locations-section-padding: var(--space-10);
-    --pz-business-locations-title-size: var(--text-xl);
-    --pz-business-locations-name-size: var(--text-md);
+    --pz-business-locations-section-padding: var(--space-12);
+    --pz-business-locations-title-size: calc(var(--text-xl) + var(--space-1));
+    --pz-business-locations-name-size: var(--text-lg);
 
-    .pz-business-locations__intro { margin-bottom: var(--space-5); }
+    .pz-business-locations__inner { padding-bottom: var(--space-16); }
+    .pz-business-locations__intro { margin-bottom: var(--space-6); }
     .pz-business-locations__lede { margin-top: var(--space-2); font-size: var(--text-sm); }
-    .pz-business-locations__secondary-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pz-business-locations__phone, .pz-business-locations__mobile-call { display: block; }
-    .pz-business-locations__phone { font-size: var(--text-sm); }
-    .pz-business-locations__desktop-call, .pz-business-locations__secondary-actions svg { display: none; }
+
+    .pz-business-locations__grid[data-columns] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+    .pz-business-locations__grid[data-columns='1'] { grid-template-columns: minmax(0, 1fr); max-width: calc(var(--space-32) * 5 + var(--space-20)); }
+    .pz-business-locations__card { border-radius: var(--radius-md); }
+    .pz-business-locations__details { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-3); }
+    .pz-business-locations__rating { margin: 0; font-size: calc(var(--text-sm) + var(--space-1) / 4); }
+    .pz-business-locations__phone { flex-basis: 100%; margin: 0; font-size: calc(var(--text-sm) + var(--space-1) / 4); }
+    .pz-business-locations__trades { gap: calc(var(--space-1) * 1.5); }
+    .pz-business-locations__trade { padding: var(--space-1) var(--space-2); }
+
+    .pz-business-locations__actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+    .pz-business-locations__actions[data-action-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pz-business-locations__actions[data-action-count='1'] { grid-template-columns: minmax(0, 1fr); }
+    .pz-business-locations__secondary-actions { display: contents; }
+    .pz-business-locations__secondary-actions > :only-child { grid-column: auto; }
+    .pz-business-locations__action { padding-inline: var(--space-2); font-size: calc(var(--text-sm) + var(--space-1) / 4); }
+    .pz-business-locations__book svg { display: none; }
+  }
+
+  @container pz-business-locations (max-width: #{bp.$breakpoint-locations-compact-stack}) {
+    &[data-density='compact'] .pz-business-locations__grid[data-columns] {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: calc(var(--space-32) * 5 + var(--space-20));
+    }
   }
 
   @container pz-business-locations (max-width: #{bp.$breakpoint-card-carousel-tablet}) {
@@ -250,6 +271,16 @@
     &__secondary-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     &__phone, &__mobile-call { display: block; }
     &__desktop-call, &__secondary-actions svg { display: none; }
+
+    &[data-density='compact'] {
+      .pz-business-locations__details { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--space-1); }
+      .pz-business-locations__name { max-width: 100%; }
+      .pz-business-locations__phone { flex-basis: auto; }
+      .pz-business-locations__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pz-business-locations__actions[data-action-count='1'],
+      .pz-business-locations__actions[data-action-count='2']:has(.pz-business-locations__book) { grid-template-columns: minmax(0, 1fr); }
+      .pz-business-locations__book { grid-column: 1 / -1; }
+    }
   }
 
   // One secondary action fills the row instead of leaving an empty cell.

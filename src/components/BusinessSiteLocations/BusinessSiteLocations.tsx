@@ -54,7 +54,7 @@ export interface BusinessSiteLocationsAppearance {
   /** Optional solid primary action color, matching the website header. */
   buttonColor?: string
   buttonRadius?: '2px' | '8px' | '16px' | '32px'
-  /** Compact tightens spacing/type and pairs secondary actions on desktop. */
+  /** Compact uses two wide columns with inline metadata and a row of actions. */
   density?: 'comfortable' | 'compact'
   motion?: BusinessSiteMotion
 }
@@ -119,7 +119,7 @@ function LocationCard({ location, headingLevel }: { location: BusinessSiteLocati
             </ul>
           )}
           {(href || phone || booking) && (
-            <div className="pz-business-locations__actions">
+            <div className="pz-business-locations__actions" data-action-count={[href, phone, booking].filter(Boolean).length}>
               {href && (
                 <Button href={href} target={location.newTab ? '_blank' : '_self'} block
                   className="pz-business-locations__action pz-business-locations__view"
@@ -131,11 +131,11 @@ function LocationCard({ location, headingLevel }: { location: BusinessSiteLocati
                 <div className="pz-business-locations__secondary-actions">
                   {phone && (
                     <Button href={phone.href} variant="secondary" block
-                      className="pz-business-locations__action pz-business-locations__call"
-                      aria-label={`Call ${name} at ${phone.display}`}>
+                      className="pz-business-locations__action pz-business-locations__call">
                       <Phone aria-hidden="true" />
                       <span className="pz-business-locations__desktop-call">Call {phone.display}</span>
                       <span className="pz-business-locations__mobile-call">Call now</span>
+                      <span className="pz-business-locations__sr-only"> — {name}</span>
                     </Button>
                   )}
                   {booking && bookingHref && (
@@ -164,7 +164,8 @@ export function BusinessSiteLocations({ locations, title = 'Find your local team
 
   const Heading = headingLevel
   const sectionTitle = title.trim() || 'Find your local team'
-  const columns = visibleLocations.length <= 3 ? visibleLocations.length
+  const columns = appearance.density === 'compact' ? Math.min(visibleLocations.length, 2)
+    : visibleLocations.length <= 3 ? visibleLocations.length
     : visibleLocations.length === 5 || visibleLocations.length === 6 ? 3 : 4
 
   return (

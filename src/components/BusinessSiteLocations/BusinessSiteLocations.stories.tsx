@@ -32,7 +32,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
-    docs: { description: { component: 'Server-renderable location selection with native View, Call, and optional Book links. All sample phone numbers, ratings and review counts are illustrative. The consuming app resolves URLs (including preview query parameters) and supplies verified data; this component never fetches APIs. Comfortable uses stacked actions; compact tightens spacing/type and pairs secondary actions. Mobile uses one column with a separate phone label and paired Call/Book actions. Appearance follows the Business Site palette, fonts, radius, density and motion conventions. The global toolbar provides the light/dark preview toggle.' } },
+    docs: { description: { component: 'Server-renderable location selection with native View, Call, and optional Book links. All sample phone numbers, ratings and review counts are illustrative. The consuming app resolves URLs (including preview query parameters) and supplies verified data; this component never fetches APIs. Comfortable uses stacked actions. Compact uses two wide columns, inline location/rating metadata and a row of View/Call/Book actions; below 1100px it becomes one column, and below 600px booking moves beneath View/Call. Appearance follows the Business Site palette, fonts, radius, density and motion conventions. The global toolbar provides the light/dark preview toggle.' } },
   },
   render: ({ font, headingFont, backgroundColor, cardBackgroundColor, gradientStartColor, gradientEndColor, buttonColor, buttonRadius, density, motion, ...props }: StoryArgs) => (
     <BusinessSiteLocations {...props} appearance={{ font, headingFont, backgroundColor, cardBackgroundColor,
@@ -95,3 +95,7 @@ export const SubtleMotion: Story = { args: { motion: 'subtle' } }
 export const Empty: Story = { args: { locations: [] } }
 export const Mobile: Story = { decorators: [(Story) => <div style={{ width: '100%', maxWidth: 'calc(var(--space-32) * 3)' }}><Story /></div>], parameters: { viewport: { defaultViewport: 'mobile1' } } }
 export const MobileCompact: Story = { ...Mobile, args: { density: 'compact' } }
+export const CompactTwoLocations: Story = { args: { density: 'compact', locations: locations.slice(0, 2) } }
+export const CompactMinimal: Story = { args: { ...Minimal.args, density: 'compact' } }
+export const CompactLongLabels: Story = { args: { ...LongLabels.args, density: 'compact' } }
+export const CompactDarkPalette: Story = { args: { ...DarkPalette.args, density: 'compact' } }
