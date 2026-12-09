@@ -157,11 +157,14 @@ export { BusinessSiteCta } from './components/BusinessSiteCta'
 export { BusinessSiteContactForm } from './components/BusinessSiteContactForm'
 export type {
   BusinessSiteContactFormAppearance,
+  BusinessSiteContactFormAttachments,
   BusinessSiteContactFormAddressSearch,
   BusinessSiteContactFormAddressSuggestion,
   BusinessSiteContactFormContext,
   BusinessSiteContactFormErrors,
   BusinessSiteContactFormField,
+  BusinessSiteContactFormFieldOptions,
+  BusinessSiteContactFormFields,
   BusinessSiteContactFormPhoneValidation,
   BusinessSiteContactFormProps,
   BusinessSiteContactFormResult,

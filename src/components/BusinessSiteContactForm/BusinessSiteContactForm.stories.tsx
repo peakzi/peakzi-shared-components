@@ -56,6 +56,11 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Comfortable: Story = {}
+export const MediaFirst: Story = { args: { attachments: {}, attachmentMode: 'first-step' }, decorators: [width(420)] }
+export const LocalAttachments: Story = { args: { attachments: {} }, decorators: [width(420)] }
+export const ConfigurableFields: Story = {
+  args: { fields: { address: { visible: false }, phone: { required: false }, email: { visible: true, required: true }, description: { required: true } } },
+}
 export const Compact: Story = { args: { appearance: { ...meta.args.appearance, density: 'compact' } }, decorators: [width(420)] }
 export const Mobile: Story = { decorators: [width(340)] }
 export const PaleBrandColor: Story = { args: { appearance: { ...meta.args.appearance, accentColor: '#FFD700', buttonRadius: '2px', density: 'compact' } },
