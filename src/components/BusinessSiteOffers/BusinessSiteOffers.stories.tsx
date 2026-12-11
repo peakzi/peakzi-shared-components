@@ -89,6 +89,33 @@ export const OffersPagePreview: Story = {
 }
 export const TwoOffers: Story = { args: { items: meta.args.items.slice(0, 2) } }
 export const Compact: Story = { args: { density: 'compact' } }
+export const CompactPreview: Story = {
+  args: {
+    density: 'compact', preview: true, title: 'Coupons and offers in Wooster', eyebrow: '', description: undefined,
+    viewAll: { label: 'View all offers', href: '/offers' },
+    backgroundColor: '#fcffd9', textColor: '#12171c', accentColor: '#b00000',
+    cardBackgroundColor: '#ffe54c', cardGradientEndColor: '#ffe54c', cardTextColor: '#12171c', cardAccentColor: '#ffe54c',
+    items: [
+      { id: 'heating', badge: '$99', title: 'HVAC Maintenance', description: 'Heating Maintenance $99 Rejuvenation',
+        terms: 'Cannot be combined with any other offer.', redemptionInstructions: 'Contact Service Now at (330) 264-2040 for more information.',
+        expiresOn: '2030-01-06', action: { label: 'View offer', href: '/offers/heating' } },
+      { id: 'maintenance', badge: '$99', title: 'HVAC Maintenance', description: '$99 Rejuvenation',
+        terms: 'Cannot be combined with any other offer.', redemptionInstructions: 'Contact Service Now at (330) 264-2040 for more information.',
+        expiresOn: '2030-01-06', action: { label: 'View offer', href: '/offers/maintenance' } },
+      { id: 'evaluation', badge: 'FREE', title: 'HVAC Maintenance',
+        description: 'We offer a free system evaluation to help you determine the most efficient and cost-effective heating solution for your home.',
+        expiresOn: '2030-01-06', action: { label: 'View offer', href: '/offers/evaluation' } },
+      { id: 'inspection', badge: 'FREE', title: 'HVAC Maintenance',
+        description: 'A Free System Evaluation is a thorough inspection of your heating, cooling, or plumbing equipment.',
+        features: ['Heating and cooling system inspection', 'Recommendations for your home'], redemptionInstructions: 'Contact us: (330) 264-2040',
+        expiresOn: '2030-01-06', action: { label: 'View offer', href: '/offers/inspection' } },
+      { id: 'installation', badge: '$1,650 OFF', title: 'HVAC Installation', description: 'Upgrade to a new system, fully installed — up to $1,650 off.',
+        terms: 'Offer cannot be combined with any other promotion.', redemptionInstructions: 'Call (330) 264-2040. Mention this offer when you call.',
+        expiresOn: '2030-01-06', action: { label: 'View offer', href: '/offers/installation' } },
+    ],
+  },
+}
+export const MobileCompactPreview: Story = { ...CompactPreview, globals: { viewport: { value: 'mobile1', isRotated: false } } }
 export const Grid: Story = { ...Carousel, args: { ...Carousel.args, layout: 'grid' } }
 export const CompactGrid: Story = { ...Grid, args: { ...Grid.args, density: 'compact' } }
 export const Dark: Story = { args: { backgroundColor: '#12171c', textColor: '#ffffff', accentColor: '#a5c9ee', cardBackgroundColor: '#12171c', cardGradientEndColor: '#12171c', cardTextColor: '#ffffff', cardAccentColor: '#a5c9ee' } }

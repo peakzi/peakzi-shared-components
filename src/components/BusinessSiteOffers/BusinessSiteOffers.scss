@@ -3,6 +3,7 @@
 
 .pz-business-offers {
   width: 100%;
+  container-type: inline-size;
   background: var(--pz-business-offers-background, #ffffff);
   color: var(--pz-business-offers-text, #12171c);
   font-family: var(--pz-business-offers-font);
@@ -37,7 +38,6 @@
 }
 
 .pz-business-offers[data-layout='grid'] .pz-business-offers__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 24px; margin: 24px 0 0; padding: 0; list-style: none; align-items: stretch; }
-.pz-business-offers[data-layout='grid'] .pz-business-offers__action { margin-top: auto; }
 
 .pz-business-offers__offer {
   position: relative;
@@ -60,6 +60,7 @@
 .pz-business-offers__offer::before { left: -7px; }
 .pz-business-offers__offer::after { right: -7px; }
 .pz-business-offers__content { position: relative; min-width: 0; }
+.pz-business-offers__copy { flex: 1; min-width: 0; }
 .pz-business-offers__badge { display: inline-block; max-width: calc(100% - 30px); margin-bottom: 12px; padding: 5px 12px; border-radius: var(--pz-business-offers-radius); background: var(--pz-business-offers-card-accent); color: var(--pz-business-offers-action-text); font-size: 13px; font-weight: 700; line-height: 1.4; }
 .pz-business-offers__ticket-icon { position: absolute; top: 4px; right: 0; color: var(--pz-business-offers-card-accent); }
 .pz-business-offers h3 { margin: 0; padding-right: 24px; color: inherit; font: 600 19px/1.4 var(--pz-business-offers-heading-font); }
@@ -122,7 +123,6 @@
 }
 
 .pz-business-offers__action svg { flex: none; }
-.pz-business-offers__carousel .pz-business-offers__action { margin-top: auto; }
 .pz-business-offers a.pz-business-offers__view-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--pz-business-offers-accent); font: 600 14px/1.5 var(--pz-business-offers-font); text-underline-offset: 4px; }
 .pz-business-offers a:focus-visible { outline: 2px solid var(--pz-business-offers-text); outline-offset: 4px; }
 .pz-business-offers a.pz-business-offers__action:focus-visible { outline-color: var(--pz-business-offers-card-text); }
@@ -132,14 +132,35 @@
 .pz-business-offers[data-density='compact'] .pz-business-offers__inner { padding-block: 24px; }
 .pz-business-offers[data-density='compact'] .pz-business-offers__header { padding-bottom: 12px; }
 .pz-business-offers[data-density='compact'] h2 { font-size: clamp(26px, 3vw, 32px); }
-.pz-business-offers[data-density='compact'] .pz-business-offers__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-.pz-business-offers[data-density='compact'] .pz-business-offers__offer { flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 16px; border-style: solid; box-shadow: none; }
-.pz-business-offers[data-density='compact'] .pz-business-offers__content { flex: 1; }
-.pz-business-offers[data-content='preview'][data-density='compact'] .pz-business-offers__footer { flex: none; margin-top: 0; max-width: 35%; }
-.pz-business-offers[data-content='preview'][data-density='compact'] .pz-business-offers__footer-actions:empty { display: none; }
-.pz-business-offers[data-density='compact'] h3 { padding-right: 0; font-size: 17px; }
-.pz-business-offers[data-density='compact'] .pz-business-offers__badge { margin-bottom: 8px; }
-.pz-business-offers[data-density='compact'] .pz-business-offers__action { flex: none; align-self: center; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__offer { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 16px; border-style: solid; box-shadow: none; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__content { display: flex; flex: 1; align-items: center; gap: 20px; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__content > .pz-business-offers__badge {
+  display: grid;
+  flex: 0 0 96px;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 64px;
+  max-width: 96px;
+  margin: 0;
+  padding: 10px 8px;
+  border: 1px solid color-mix(in srgb, var(--pz-business-offers-card-text) 18%, transparent);
+  background: color-mix(in srgb, var(--pz-business-offers-card-text) 7%, var(--pz-business-offers-card-background));
+  color: var(--pz-business-offers-card-text);
+  font: 700 22px/1.2 var(--pz-business-offers-heading-font);
+  text-align: center;
+  text-wrap: balance;
+}
+.pz-business-offers[data-density='compact'] .pz-business-offers__content > .pz-business-offers__badge--long { font-size: 15px; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__copy > h3 { padding-right: 0; font-size: 17px; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__copy > p { margin-top: 6px; font-size: 13px; line-height: 1.5; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__copy > .pz-business-offers__terms { font-size: 12px; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__footer { flex: 0 0 208px; margin-top: 0; text-align: right; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__footer > .pz-business-offers__expiry { font-size: 12px; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__footer-actions { justify-content: flex-end; gap: 4px 12px; margin-top: 4px; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__footer-actions > .pz-business-offers__disclosure { width: auto; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__footer-actions > .pz-business-offers__disclosure[open] { width: 100%; text-align: left; }
+.pz-business-offers[data-density='compact'] .pz-business-offers__footer-actions > .pz-business-offers__action { flex: none; align-self: center; padding: 8px 12px; font-size: 13px; }
 .pz-business-offers[data-density='compact'] .pz-business-offers__ticket-icon,
 .pz-business-offers[data-density='compact'] .pz-business-offers__offer::before,
 .pz-business-offers[data-density='compact'] .pz-business-offers__offer::after { display: none; }
@@ -148,10 +169,21 @@
   .pz-business-offers[data-layout='grid'] .pz-business-offers__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+// Use the section width so compact rows also fit narrow embedded columns.
+@container (max-width: 760px) {
+  .pz-business-offers[data-density='compact'] .pz-business-offers__offer { flex-direction: column; align-items: stretch; gap: 12px; }
+  .pz-business-offers[data-density='compact'] .pz-business-offers__content { align-items: flex-start; }
+  .pz-business-offers[data-density='compact'] .pz-business-offers__footer { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--pz-business-offers-card-text) 18%, transparent); text-align: left; }
+  .pz-business-offers[data-density='compact'] .pz-business-offers__footer-actions { margin: 0 0 0 auto; }
+}
+
+@container (max-width: 600px) {
+  .pz-business-offers[data-density='compact'] .pz-business-offers__content { gap: 12px; }
+  .pz-business-offers[data-density='compact'] .pz-business-offers__content > .pz-business-offers__badge { flex-basis: 76px; min-height: 56px; max-width: 76px; padding: 8px 4px; font-size: 19px; }
+  .pz-business-offers[data-density='compact'] .pz-business-offers__content > .pz-business-offers__badge--long { font-size: 13px; }
+}
+
 @media (max-width: 600px) {
   .pz-business-offers[data-layout='grid'] .pz-business-offers__list { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 16px; }
   .pz-business-offers__inner { padding: 32px 20px; }
-  .pz-business-offers[data-density='compact'] .pz-business-offers__offer { flex-direction: column; align-items: stretch; gap: 12px; }
-  .pz-business-offers[data-density='compact'] .pz-business-offers__action { align-self: stretch; }
-  .pz-business-offers[data-content='preview'][data-density='compact'] .pz-business-offers__footer { max-width: 100%; }
 }
