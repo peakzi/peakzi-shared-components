@@ -79,7 +79,7 @@ export function BusinessSiteFaq({
                         key={action.id}
                         href={action.href}
                         target={newTab ? '_blank' : undefined}
-                        rel={newTab ? 'noopener noreferrer' : undefined}
+                        rel={newTab ? action.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' : undefined}
                         data-action-id={action.id}
                         aria-label={businessSiteActionAriaLabel(action)}
                         data-action-type={index === primaryIndex ? 'primary' : 'secondary'}

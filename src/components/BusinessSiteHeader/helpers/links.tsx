@@ -17,7 +17,7 @@ export function actionLink(action: BusinessSiteHeaderAction, className = '') {
       className={['pz-business-header__action', `pz-business-header__action--${action.type === 'primary' ? 'primary' : 'secondary'}`, className].filter(Boolean).join(' ')}
       href={href}
       target={opensNewTab ? '_blank' : undefined}
-      rel={opensNewTab ? 'noopener noreferrer' : undefined}
+      rel={opensNewTab ? action.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' : undefined}
       data-action-id={action.id}
       aria-label={businessSiteActionAriaLabel(action)}
     >

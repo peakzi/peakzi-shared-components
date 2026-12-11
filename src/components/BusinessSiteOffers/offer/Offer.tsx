@@ -13,7 +13,7 @@ export function Offer({ item, preview = false, detailsHref }: { item: BusinessSi
   const excerpt = offerPreview(item.description)
   const showDetails = preview && (excerpt.shortened || !!item.features?.some((feature) => feature.trim()))
   const expiryCopy = expiry && <p className="pz-business-offers__expiry">Expires <time dateTime={expiry.dateTime}>{expiry.label}</time></p>
-  const action = href && <a className="pz-business-offers__action" data-action-id="offer" href={href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener noreferrer' : undefined}>
+  const action = href && <a className="pz-business-offers__action" data-action-id="offer" href={href} target={newTab ? '_blank' : undefined} rel={newTab ? item.action?.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' : undefined}>
     {item.action?.label}<ArrowUpRight size={16} aria-hidden="true" />
   </a>
 

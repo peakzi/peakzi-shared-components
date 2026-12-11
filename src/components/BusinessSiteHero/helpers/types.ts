@@ -18,6 +18,8 @@ export interface BusinessSiteHeroAction {
   iconName?: string
   iconPosition?: 'before' | 'after'
   newTab?: boolean
+  /** Opt in only for links to the business main website. Other destinations keep referrer suppression. */
+  preserveReferrer?: boolean
 }
 
 export interface BusinessSiteHeroRating {
