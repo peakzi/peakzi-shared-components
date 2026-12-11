@@ -75,6 +75,7 @@ export function BusinessSiteFaq({
                     const newTab = action.newTab === true && /^https?:\/\//i.test(action.href)
                     const icon = businessSiteIcon(action.iconName)
                     return (
+                      // eslint-disable-next-line react/jsx-no-target-blank -- Both new-tab branches include noopener; the rule cannot resolve the nested conditional.
                       <a
                         key={action.id}
                         href={action.href}

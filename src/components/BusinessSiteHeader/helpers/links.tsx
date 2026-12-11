@@ -12,6 +12,7 @@ export function actionLink(action: BusinessSiteHeaderAction, className = '') {
   const opensNewTab = action.newTab === true && /^https?:\/\//i.test(href)
   const icon = actionIcon(action.iconName)
   return (
+    // eslint-disable-next-line react/jsx-no-target-blank -- Both new-tab branches include noopener; the rule cannot resolve the nested conditional.
     <a
       key={action.id}
       className={['pz-business-header__action', `pz-business-header__action--${action.type === 'primary' ? 'primary' : 'secondary'}`, className].filter(Boolean).join(' ')}
