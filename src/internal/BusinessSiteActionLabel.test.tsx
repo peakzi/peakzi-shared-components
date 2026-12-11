@@ -24,6 +24,19 @@ const views = [
 ] as const
 
 describe('responsive business contact labels', () => {
+  it.each(views)('preserves referrers only for explicitly opted-in main-website actions in %s, including server HTML', (_name, view) => {
+    const links = actions.map((action) => ({ ...action, preserveReferrer: action.id === 'book' }))
+    const { container } = render(view(links))
+    for (const book of within(container).getAllByRole('link', { name: 'Book online', hidden: true })) {
+      expect(book).toHaveAttribute('rel', 'noopener')
+      expect(book).toHaveAttribute('target', '_blank')
+      expect(book).toHaveAttribute('href', actions[0]!.href)
+    }
+    const html = renderToStaticMarkup(view(links))
+    expect(html).toContain('target="_blank" rel="noopener"')
+    expect(html).not.toContain('noreferrer')
+  })
+
   it.each(views)('keeps one dialing destination per rendered action, including both labels for accessibility, in %s', (_name, view) => {
     const { container } = render(view(actions))
     const calls = within(container).getAllByRole('link', { name: 'Call now ' + phone, hidden: true })

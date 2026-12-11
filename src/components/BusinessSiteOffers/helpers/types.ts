@@ -11,7 +11,7 @@ export interface BusinessSiteOffer {
   code?: string
   /** ISO date or timestamp supplied by the API; availability belongs to the backend. */
   expiresOn?: string
-  action?: { label: string; href: string; newTab?: boolean }
+  action?: { label: string; href: string; newTab?: boolean; preserveReferrer?: boolean }
 }
 
 export interface BusinessSiteOffersAppearance {

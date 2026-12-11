@@ -14,7 +14,8 @@ export function Offer({ item, preview = false, detailsHref }: { item: BusinessSi
   const showDetails = preview && (excerpt.shortened || !!item.features?.some((feature) => feature.trim()))
   const badgeClassName = ['pz-business-offers__badge', (item.badge?.trim().length ?? 0) > 10 && 'pz-business-offers__badge--long'].filter(Boolean).join(' ')
   const expiryCopy = expiry && <p className="pz-business-offers__expiry">Expires <time dateTime={expiry.dateTime}>{expiry.label}</time></p>
-  const action = href && <a className="pz-business-offers__action" data-action-id="offer" href={href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener noreferrer' : undefined}>
+  // eslint-disable-next-line react/jsx-no-target-blank -- Both new-tab branches include noopener; the rule cannot resolve the nested conditional.
+  const action = href && <a className="pz-business-offers__action" data-action-id="offer" href={href} target={newTab ? '_blank' : undefined} rel={newTab ? item.action?.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' : undefined}>
     {item.action?.label}<ArrowUpRight size={16} aria-hidden="true" />
   </a>
 

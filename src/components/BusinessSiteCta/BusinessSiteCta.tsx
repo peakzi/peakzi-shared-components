@@ -16,6 +16,8 @@ export interface BusinessSiteCtaAction {
   type?: 'primary' | 'secondary'
   iconName?: string
   newTab?: boolean
+  /** Opt in only for links to the business main website. Other destinations keep referrer suppression. */
+  preserveReferrer?: boolean
   /** @deprecated Contact metadata is no longer rendered as a duplicate action. Use label for visible copy. */
   displayValue?: string
   /** @deprecated Use label for the single visible action. */
@@ -110,7 +112,7 @@ export function BusinessSiteCta({ title, description, actions, appearance = {}, 
     const newTab = action.newTab === true && /^https?:\/\//i.test(action.href)
     return <Button key={action.id} href={action.href} variant={primary ? 'primary' : 'secondary'}
       className={['pz-business-cta__action', primary && 'pz-business-cta__action--primary'].filter(Boolean).join(' ')}
-      {...(newTab ? { target: '_blank' as const } : {})} data-action-id={action.id} {...(ariaLabel ? { 'aria-label': ariaLabel } : {})}>
+      {...(newTab ? { target: '_blank' as const, rel: action.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' } : {})} data-action-id={action.id} {...(ariaLabel ? { 'aria-label': ariaLabel } : {})}>
       {action.iconName && <span className="pz-business-cta__icon" aria-hidden="true">{businessSiteIcon(action.iconName)}</span>}
       <span className="pz-business-cta__label"><BusinessSiteActionLabel {...action} /></span>
     </Button>

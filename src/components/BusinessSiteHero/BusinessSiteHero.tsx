@@ -43,12 +43,13 @@ function actionLink(action: BusinessSiteHeroAction) {
   const newTab = action.newTab === true && /^https?:\/\//i.test(href)
   const icon = businessSiteIcon(action.iconName)
   return (
+    // eslint-disable-next-line react/jsx-no-target-blank -- Both new-tab branches include noopener; the rule cannot resolve the nested conditional.
     <a
       key={action.id}
       className={`pz-business-hero__action pz-business-hero__action--${action.type === 'primary' ? 'primary' : 'secondary'}`}
       href={href}
       target={newTab ? '_blank' : undefined}
-      rel={newTab ? 'noopener noreferrer' : undefined}
+      rel={newTab ? action.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' : undefined}
       data-action-id={action.id}
       aria-label={businessSiteActionAriaLabel(action)}
     >

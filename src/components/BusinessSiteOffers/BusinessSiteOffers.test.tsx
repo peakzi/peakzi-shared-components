@@ -11,6 +11,15 @@ const items: BusinessSiteOffer[] = [{
 }]
 
 describe('BusinessSiteOffers', () => {
+  it('preserves referrers only for an offer explicitly identified as a main-website link', () => {
+    const html = renderToStaticMarkup(<BusinessSiteOffers items={[{
+      id: 'main-site', title: 'Main website offer', action: { label: 'View offer', href: 'https://example.com/offers?utm_source=peakzi#redeem', newTab: true, preserveReferrer: true },
+    }]} />)
+    expect(html).toContain('target="_blank" rel="noopener"')
+    expect(html).not.toContain('noreferrer')
+    expect(html).toContain('https://example.com/offers?utm_source=peakzi#redeem')
+  })
+
   it('renders semantic offer content and real links in initial server HTML', () => {
     const html = renderToStaticMarkup(<BusinessSiteOffers items={items} />)
     expect(html).toContain('<article')

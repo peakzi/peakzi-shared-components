@@ -32,6 +32,8 @@ export interface BusinessSiteHeaderAction {
   iconName?: BusinessSiteHeaderIconName
   iconPosition?: 'before' | 'after'
   newTab?: boolean
+  /** Opt in only for links to the business main website. Other destinations keep referrer suppression. */
+  preserveReferrer?: boolean
 }
 
 export interface BusinessSiteHeaderAppearance {

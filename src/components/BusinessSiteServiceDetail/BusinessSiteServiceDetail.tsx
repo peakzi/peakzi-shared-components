@@ -77,10 +77,11 @@ export function BusinessSiteServiceDetail({ headline, description, trade, busine
           {validActions.map((action) => {
             const newTab = action.newTab === true && /^https?:\/\//i.test(action.href)
             const actionIcon = businessSiteIcon(action.iconName)
+            // eslint-disable-next-line react/jsx-no-target-blank -- Both new-tab branches include noopener; the rule cannot resolve the nested conditional.
             return <a key={action.id} href={action.href} data-action-id={action.id}
               aria-label={businessSiteActionAriaLabel(action)}
               className={`pz-service-detail__action pz-service-detail__action--${action.type === 'primary' ? 'primary' : 'secondary'}`}
-              target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener noreferrer' : undefined}>
+              target={newTab ? '_blank' : undefined} rel={newTab ? action.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' : undefined}>
               {actionIcon && action.iconPosition !== 'after' && <span aria-hidden="true">{actionIcon}</span>}
               <span><BusinessSiteActionLabel {...action} /></span>
               {actionIcon && action.iconPosition === 'after' && <span aria-hidden="true">{actionIcon}</span>}
