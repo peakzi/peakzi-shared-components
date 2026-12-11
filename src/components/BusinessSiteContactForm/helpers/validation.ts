@@ -1,5 +1,6 @@
 import isEmail from 'validator/es/lib/isEmail'
 import type { BusinessSiteContactFormAddressSearch, BusinessSiteContactFormErrors, BusinessSiteContactFormValues } from './types'
+import { CONTACT_FIELDS, TEXT_FIELDS, resolveContactFields, type ResolvedContactFields } from './fields'
 
 /** Shared default wait before address search and live field checks call the backend. */
 export const DEFAULT_DEBOUNCE_MS = 300
@@ -10,8 +11,7 @@ export function addressMinLength(provider?: Pick<BusinessSiteContactFormAddressS
   return Number.isFinite(provider?.minLength) ? Math.max(1, Math.ceil(provider!.minLength!)) : MIN_ADDRESS_LENGTH
 }
 
-const TEXT_FIELDS = ['fullName', 'phone', 'email', 'address', 'description'] as const
-export const CONTACT_FIELDS = [...TEXT_FIELDS, 'consent'] as const
+export { CONTACT_FIELDS }
 export type TextField = typeof TEXT_FIELDS[number]
 
 /** Character limits, also applied as `maxLength` on the inputs. Email follows the RFC 5321 address limit. */
@@ -20,7 +20,7 @@ export const FIELD_LIMITS: Record<TextField, number> = { fullName: 100, phone: 2
 const PHONE_CHARACTERS = /^\+?[\d\s().-]+$/
 
 export function contactValues(initial: Partial<Omit<BusinessSiteContactFormValues, 'consent'>> = {}): BusinessSiteContactFormValues {
-  const values = { fullName: '', phone: '', email: '', address: '', description: '', consent: false }
+  const values: BusinessSiteContactFormValues = { fullName: '', phone: '', email: '', address: '', description: '', consent: false }
   for (const field of TEXT_FIELDS) {
     const value = initial?.[field]
     if (typeof value === 'string') values[field] = value
@@ -46,17 +46,18 @@ export function localError(field: TextField, value: string, minimumAddressLength
 }
 
 /** Required values, basic field rules and explicit consent, checked before any backend call. */
-export function localErrors(values: BusinessSiteContactFormValues, minimumAddressLength = MIN_ADDRESS_LENGTH): BusinessSiteContactFormErrors {
-  const errors: BusinessSiteContactFormErrors = {
-    ...(!values.fullName ? { fullName: 'Please enter your full name.' } : {}),
-    ...(!values.phone ? { phone: 'Please enter your phone number.' } : {}),
-    ...(!values.address ? { address: 'Please enter your service address.' } : {}),
-  }
+export function localErrors(values: BusinessSiteContactFormValues, minimumAddressLength = MIN_ADDRESS_LENGTH,
+  fields: ResolvedContactFields = resolveContactFields()): BusinessSiteContactFormErrors {
+  const requiredMessages = { fullName: 'Please enter your full name.', phone: 'Please enter your phone number.',
+    email: 'Please enter your email address.', address: 'Please enter your service address.', description: 'Please describe how we can help.' }
+  const errors: BusinessSiteContactFormErrors = {}
   for (const field of TEXT_FIELDS) {
-    const message = errors[field] ? undefined : localError(field, values[field], minimumAddressLength)
+    if (!fields[field].visible) continue
+    const value = values[field]
+    const message = fields[field].required && !value ? requiredMessages[field] : localError(field, value, minimumAddressLength)
     if (message) errors[field] = message
   }
-  if (values.consent !== true) errors.consent = 'Please agree to the contact terms before sending your request.'
+  if (fields.consent.required && values.consent !== true) errors.consent = 'Please agree to the contact terms before sending your request.'
   return errors
 }
 

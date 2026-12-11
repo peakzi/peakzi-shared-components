@@ -12,6 +12,7 @@ export function Offer({ item, preview = false, detailsHref }: { item: BusinessSi
   const newTab = item.action?.newTab === true && !!href && /^https?:\/\//i.test(href)
   const excerpt = offerPreview(item.description)
   const showDetails = preview && (excerpt.shortened || !!item.features?.some((feature) => feature.trim()))
+  const badgeClassName = ['pz-business-offers__badge', (item.badge?.trim().length ?? 0) > 10 && 'pz-business-offers__badge--long'].filter(Boolean).join(' ')
   const expiryCopy = expiry && <p className="pz-business-offers__expiry">Expires <time dateTime={expiry.dateTime}>{expiry.label}</time></p>
   const action = href && <a className="pz-business-offers__action" data-action-id="offer" href={href} target={newTab ? '_blank' : undefined} rel={newTab ? item.action?.preserveReferrer === true ? 'noopener' : 'noopener noreferrer' : undefined}>
     {item.action?.label}<ArrowUpRight size={16} aria-hidden="true" />
@@ -20,22 +21,23 @@ export function Offer({ item, preview = false, detailsHref }: { item: BusinessSi
   return (
     <article className="pz-business-offers__offer">
       <div className="pz-business-offers__content">
-        {item.badge?.trim() && <span className="pz-business-offers__badge">{item.badge}</span>}
+        {item.badge?.trim() && <span className={badgeClassName}>{item.badge}</span>}
         <Scissors className="pz-business-offers__ticket-icon" size={18} aria-hidden="true" />
-        <h3>{item.title}</h3>
-        <OfferCopy item={item} description={preview ? excerpt.description : item.description} includeFeatures={!preview} />
-        {!preview && expiryCopy}
+        <div className="pz-business-offers__copy">
+          <h3>{item.title}</h3>
+          <OfferCopy item={item} description={preview ? excerpt.description : item.description} includeFeatures={!preview} />
+        </div>
       </div>
-      {preview ? <div className="pz-business-offers__footer">
+      {(expiry || action || showDetails) && <div className="pz-business-offers__footer">
         {expiryCopy}
-        <div className="pz-business-offers__footer-actions">
+        {(showDetails || action) && <div className="pz-business-offers__footer-actions">
           {showDetails && <BusinessSiteOfferDetails title={item.title} href={detailsHref}>
-            {item.badge?.trim() && <span className="pz-business-offers__badge">{item.badge}</span>}
+            {item.badge?.trim() && <span className={badgeClassName}>{item.badge}</span>}
             <OfferCopy item={item} />{expiryCopy}{action}
           </BusinessSiteOfferDetails>}
           {action}
-        </div>
-      </div> : action}
+        </div>}
+      </div>}
     </article>
   )
 }
