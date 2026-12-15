@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { ArrowUpRight, Award, BadgeCheck, CalendarDays, Calculator, Check, ClipboardCheck, ClipboardList, Clock, DollarSign, Droplet, Flame, House, Phone, Shield, ShieldCheck, Snowflake, Star, Tag, Thermometer, Wrench, Zap } from 'lucide-react'
+import { ArrowUpRight, Award, BadgeCheck, CalendarDays, Calculator, Check, ClipboardCheck, ClipboardList, Clock, DollarSign, Droplet, Flame, House, Phone, Shield, ShieldCheck, Snowflake, Star, Tag, Thermometer, User, Wrench, Zap } from 'lucide-react'
 import type { IconName } from 'lucide-react/dynamic'
 import { Icon as RegisteredIcon, type IconName as RegisteredIconName } from '../components/Icon'
 import { getIconDefinition } from '../components/Icon/registry'
@@ -28,10 +28,14 @@ const STATIC_ICONS = {
   droplet: Droplet,
   house: House,
   flame: Flame,
+  user: User,
 } as const
 
 function IconPlaceholder() {
-  return <span aria-hidden="true" style={{ display: 'inline-block', flex: 'none', width: 17, height: 17 }} />
+  // A fixed-size decorative placeholder is not text. SVG keeps font-size
+  // accessibility scans from modifying it before a lazy boundary hydrates.
+  return <svg aria-hidden="true" focusable="false" width={17} height={17}
+    style={{ display: 'inline-block', flex: 'none', width: 17, height: 17 }} />
 }
 
 const LazyLucideIcon = lazy(async () => {
