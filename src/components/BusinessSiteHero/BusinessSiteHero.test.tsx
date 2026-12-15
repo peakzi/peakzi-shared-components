@@ -106,7 +106,7 @@ describe('BusinessSiteHero', () => {
     expect(screen.getByText('Expert service')).toBeInTheDocument()
   })
 
-  it('renders action icons from names before or after the label without requiring React nodes', () => {
+  it('renders action icons from names before or after the label without requiring React nodes', async () => {
     const { rerender } = render(<BusinessSiteHero
       {...props}
       actions={[
@@ -122,7 +122,7 @@ describe('BusinessSiteHero', () => {
     rerender(<BusinessSiteHero {...props} actions={[
       { id: 'book', label: 'Book online', href: '/book', type: 'primary', iconName: 'not-a-lucide-icon' },
     ]} />)
-    expect(screen.getByRole('link', { name: 'Book online' }).querySelector('svg')).toBeNull()
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Book online' }).querySelector('svg')).toBeNull())
   })
 
   it('renders one static image without carousel buttons and allows a form slot', () => {
