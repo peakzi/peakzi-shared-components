@@ -401,5 +401,7 @@ export type { PeakziLogoProps, LogoVariant, LogoSize } from './components/Peakzi
 // Available subpaths: ColumnChart, TimeSeriesChart, PieChart, TreeMapChart,
 // GaugeChart, PyramidChart, RadialGauge, GeoMap.
 
+export type { BusinessSiteHeadingLevel, BusinessSiteHeadingTag } from './utils/headingLevel'
+
 export { BusinessSitePhotoCarousel } from './components/BusinessSitePhotoCarousel'
 export type { BusinessSitePhotoCarouselProps, BusinessSitePhotoCarouselImage } from './components/BusinessSitePhotoCarousel'

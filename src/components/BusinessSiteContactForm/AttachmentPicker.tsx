@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { FileImage, FileText, Film, Upload, X } from 'lucide-react'
 import { Button } from '../Button'
@@ -110,7 +111,7 @@ export function AttachmentPicker({ id, options, disabled, presentation = 'dropzo
   if (!enabledKinds.length) return null
   return <div className="pz-business-contact-form__attachment-picker" data-presentation={presentation}>
     {tiles && <div className="pz-business-contact-form__attachment-intro">
-      {options.showHeading !== false && <h3>Get a more precise estimate</h3>}
+      {options.showHeading !== false && <BusinessSiteHeading level={options.headingLevel} fallback="h3" className="pz-business-contact-form__attachment-title">Get a more precise estimate</BusinessSiteHeading>}
       <p>{uploadDescription}</p>
     </div>}
     <Field id={id} label={pdfEnabled ? 'Attachments (optional)' : 'Photos and video (optional)'} className="pz-business-contact-form__attachments">

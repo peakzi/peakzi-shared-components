@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 /** One graded service or metric. Every string renders exactly as sent; the component never rounds or rewrites. */
 export interface BusinessSiteValueShowcaseItem {
   /** Stable key. Optional: a positional key is used when missing. */
@@ -66,8 +67,9 @@ export interface BusinessSiteValueShowcaseProps {
   showMoreLabel?: string
   /** Button text while all cards are shown. Default "Show fewer". */
   showLessLabel?: string
-  /** Section heading level. Items render one level below. Default 2. */
-  headingLevel?: 2 | 3
+  /** Section heading element. Default h3; independent of item headings. */
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   appearance?: BusinessSiteValueShowcaseAppearance
   sectionId?: string
   className?: string

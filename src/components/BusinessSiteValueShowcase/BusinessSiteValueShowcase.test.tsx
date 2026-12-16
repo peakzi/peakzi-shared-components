@@ -25,7 +25,7 @@ describe('BusinessSiteValueShowcase', () => {
   it('renders an optional, escaped eyebrow before the title', () => {
     const { container } = mount(<BusinessSiteValueShowcase {...base} eyebrow="  Why choose <us>  " />)
     const eyebrow = screen.getByText('Why choose <us>')
-    const heading = screen.getByRole('heading', { level: 2, name: base.title })
+    const heading = screen.getByRole('heading', { level: 3, name: base.title })
     expect(eyebrow.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(container.querySelector('.pz-business-value-showcase__eyebrow')).toBe(eyebrow)
     expect(eyebrow.querySelector('us')).toBeNull()
@@ -35,10 +35,10 @@ describe('BusinessSiteValueShowcase', () => {
     expect(render({ eyebrow })).not.toContain('pz-business-value-showcase__eyebrow')
   })
 
-  it('renders one h2, an h3 per card and every part of the section', () => {
+  it('renders an h3 section title and an h3 per card and every part of the section', () => {
     const html = render()
-    expect(html.match(/<h2/g)).toHaveLength(1)
-    expect(html.match(/<h3/g)).toHaveLength(2)
+    expect(html.match(/<h3[^>]*class="pz-business-value-showcase__title"/g)).toHaveLength(1)
+    expect(html.match(/<h3/g)).toHaveLength(3)
     expect(html).not.toContain('<h1')
     for (const text of ['One of DFW’s most-reviewed pros', 'Gold every year since 2022', 'Out of 200+ businesses', 'Backed by 1,700+ DFW reviews', 'Leader', 'Grades compare Milestone']) {
       expect(html).toContain(text.replace(/&/g, '&amp;'))
@@ -85,8 +85,8 @@ describe('BusinessSiteValueShowcase', () => {
     expect(render({ highlightsLabel: 'Awards', itemsLabel: 'Services' })).toMatch(/aria-label="Awards"[\s\S]*aria-label="Services"/)
   })
 
-  it('shifts headings for a nested section', () => {
-    const html = render({ headingLevel: 3 })
+  it('supports independent headings for a nested section', () => {
+    const html = render({ headingLevel: 3, itemHeadingLevel: 4 })
     expect(html).not.toContain('<h2')
     expect(html.match(/<h4/g)).toHaveLength(2)
   })
@@ -108,7 +108,7 @@ describe('BusinessSiteValueShowcase', () => {
 
     it('keeps every card in the page, marks the ones past the visible count, and shows a button', () => {
       mount(<BusinessSiteValueShowcase title="t" items={many} />)
-      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(6)
+      expect(screen.getAllByRole('heading', { level: 3, name: /^Service/ })).toHaveLength(6)
       const list = screen.getByRole('list')
       expect(list.querySelectorAll('li[data-collapsible="true"]')).toHaveLength(3)
       expect(list.getAttribute('data-expanded')).toBe('false')

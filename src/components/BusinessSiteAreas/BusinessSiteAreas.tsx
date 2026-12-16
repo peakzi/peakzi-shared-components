@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import type { CSSProperties } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { safeColor, safeFont } from '../../utils/siteAppearance'
@@ -20,7 +21,7 @@ export function BusinessSiteAreas({
   sectionId,
   className,
   variant = 'section',
-  headingLevel = 'h2',
+  headingLevel = 'h3',
   controls,
 }: BusinessSiteAreasProps) {
   const visibleAreas = areas.flatMap((area) => {
@@ -30,7 +31,6 @@ export function BusinessSiteAreas({
       ? [{ id: area.id, label, href, favorite: area.favorite === true }] : []
   })
   if (visibleAreas.length === 0 && variant !== 'directory') return null
-  const Heading = headingLevel
 
   const background = safeColor(appearance.backgroundColor, '#ffffff')
   const gradientEnd = appearance.gradientEndColor ? safeColor(appearance.gradientEndColor, '') : ''
@@ -107,7 +107,7 @@ export function BusinessSiteAreas({
           <div className="pz-business-areas__heading">
             <div>
               {eyebrow.trim() && <p className="pz-business-areas__eyebrow">{eyebrow.trim()}</p>}
-              <Heading>{title.trim() || 'Areas we serve'}</Heading>
+              <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-areas__title">{title.trim() || 'Areas we serve'}</BusinessSiteHeading>
             </div>
             <div className="pz-business-areas__count">
               <strong>{count}</strong>

@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import { useId } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { safeHref } from '../../utils/safeHref'
@@ -6,7 +7,7 @@ import type { BusinessSiteOffersProps } from './helpers/types'
 import { Offer } from './offer/Offer'
 import { BusinessSiteOffersCarousel } from './carousel/BusinessSiteOffersCarousel'
 
-export function BusinessSiteOffers({
+export function BusinessSiteOffers({ detailsHeadingLevel, headingLevel, itemHeadingLevel,
   items,
   layout = 'carousel',
   preview = false,
@@ -40,7 +41,7 @@ export function BusinessSiteOffers({
         <div className="pz-business-offers__header">
           <div>
             {eyebrow.trim() && <p className="pz-business-offers__eyebrow">{eyebrow}</p>}
-            <h2 id={headingId}>{title.trim() || 'Offers & savings'}</h2>
+            <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-offers__title" id={headingId}>{title.trim() || 'Offers & savings'}</BusinessSiteHeading>
             {description?.trim() && <p className="pz-business-offers__intro">{description}</p>}
           </div>
           {href && (
@@ -51,11 +52,11 @@ export function BusinessSiteOffers({
         </div>
         {resolvedLayout !== 'carousel' ? (
           <ul className="pz-business-offers__list" role="list">
-            {offers.map((item) => <li key={item.id}><Offer item={item} preview={preview} detailsHref={href ?? undefined} /></li>)}
+            {offers.map((item) => <li key={item.id}><Offer detailsHeadingLevel={detailsHeadingLevel} headingLevel={itemHeadingLevel} item={item} preview={preview} detailsHref={href ?? undefined} /></li>)}
           </ul>
         ) : (
           <BusinessSiteOffersCarousel count={offers.length} animate={appearance.motion === 'subtle'}>
-            {offers.map((item) => <li key={item.id}><Offer item={item} preview={preview} detailsHref={href ?? undefined} /></li>)}
+            {offers.map((item) => <li key={item.id}><Offer detailsHeadingLevel={detailsHeadingLevel} headingLevel={itemHeadingLevel} item={item} preview={preview} detailsHref={href ?? undefined} /></li>)}
           </BusinessSiteOffersCarousel>
         )}
       </div>

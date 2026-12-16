@@ -98,7 +98,7 @@
   border-radius: var(--about-radius);
   background: color-mix(in srgb, var(--about-text) 4%, var(--about-background));
 }
-.pz-business-about__promise h2 {
+.pz-business-about__promise .pz-business-about__promise-title {
   display: flex;
   align-items: center;
   gap: var(--space-2);

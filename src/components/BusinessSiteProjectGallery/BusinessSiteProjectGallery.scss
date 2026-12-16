@@ -29,7 +29,7 @@
   margin: 0 0 12px;
 }
 
-.pz-business-gallery h2 {
+.pz-business-gallery .pz-business-gallery__title {
   margin: 0;
   color: var(--pz-business-gallery-text);
   font-family: var(--pz-business-gallery-heading-font);
@@ -138,7 +138,7 @@
 
 .pz-business-gallery[data-density='compact'] .pz-business-gallery__inner { padding-block: 28px; }
 .pz-business-gallery[data-density='compact'] .pz-business-gallery__header { margin-bottom: 16px; }
-.pz-business-gallery[data-density='compact'] h2 { font-size: clamp(26px, 3vw, 34px); }
+.pz-business-gallery[data-density='compact'] .pz-business-gallery__title { font-size: clamp(26px, 3vw, 34px); }
 .pz-business-gallery[data-density='compact'] .pz-business-gallery__grid { gap: 12px; }
 .pz-business-gallery[data-density='compact'] .pz-business-gallery__photo { aspect-ratio: 16 / 9; }
 .pz-business-gallery[data-layout='mosaic'][data-density='compact'] .pz-business-gallery__photo { aspect-ratio: auto; }
@@ -162,6 +162,6 @@
 @media (max-width: 600px) {
   .pz-business-gallery__inner { padding-inline: 20px; }
   .pz-business-gallery .pz-business-gallery__grid { gap: 20px 12px; }
-  .pz-business-gallery h2 { font-size: 28px; }
+  .pz-business-gallery .pz-business-gallery__title { font-size: 28px; }
   .pz-business-gallery .pz-business-gallery__caption { font-size: 14px; }
 }

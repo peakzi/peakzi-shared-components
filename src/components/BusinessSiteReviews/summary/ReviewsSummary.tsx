@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import { ArrowUpRight } from 'lucide-react'
 import { safeHref } from '../../../utils/safeHref'
 import { customerMentions } from '../helpers/customer-mentions'
@@ -7,6 +8,7 @@ import { ReviewRating } from '../rating/ReviewRating'
 import { ReviewsHeading } from './ReviewsHeading'
 
 interface ReviewsSummaryProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   headingId: string
   title: string
   eyebrow: string
@@ -15,7 +17,7 @@ interface ReviewsSummaryProps {
   viewAll: BusinessSiteReviewsProps['viewAll']
 }
 
-export function ReviewsSummary({ headingId, title, eyebrow, items, summary, viewAll }: ReviewsSummaryProps) {
+export function ReviewsSummary({ headingLevel, headingId, title, eyebrow, items, summary, viewAll }: ReviewsSummaryProps) {
   const count = summary?.reviewCount
   const validCount = typeof count === 'number' && Number.isSafeInteger(count) && count >= 0
   const mentions = customerMentions(items, summary?.mentionCounts)
@@ -25,7 +27,7 @@ export function ReviewsSummary({ headingId, title, eyebrow, items, summary, view
   return (
     <div className="pz-business-reviews__aside">
       <div className="pz-business-reviews__heading">
-        <ReviewsHeading headingId={headingId} title={title} eyebrow={eyebrow} />
+        <ReviewsHeading headingLevel={headingLevel} headingId={headingId} title={title} eyebrow={eyebrow} />
       </div>
       {(validReviewRating(summary?.rating) || validCount) && (
         <div className="pz-business-reviews__summary">

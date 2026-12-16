@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { Award, ShieldCheck } from 'lucide-react'
 import { safeHref } from '../../utils/safeHref'
@@ -9,6 +11,7 @@ import './BusinessSiteAbout.scss'
 export type BusinessSiteAboutSectionId = 'who-we-are' | 'why-choose-us' | 'awards-and-certifications' | 'our-promise' | 'our-motto'
 
 export interface BusinessSiteAboutSection {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   id: BusinessSiteAboutSectionId
   title: string
   /** Safely rendered text or rich content supplied by the consuming application. */
@@ -30,6 +33,7 @@ export interface BusinessSiteAboutAppearance {
 }
 
 export interface BusinessSiteAboutProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   headline: string
   description?: string
   businessName?: string
@@ -42,7 +46,7 @@ export interface BusinessSiteAboutProps {
   /** Presentation settings from the consuming website's inner-page hero theme. */
   hero?: Pick<BusinessSiteHeroProps, 'headlineSize' | 'imageFit' | 'imageBackdrop' | 'imagePosition' |
     'layout' | 'background' | 'align' | 'contentOrder' | 'overlay'>
-  cta?: { title: string; description?: string; placement?: string }
+  cta?: { headingLevel?: BusinessSiteHeadingLevel | undefined; title: string; description?: string; placement?: string }
   appearance?: BusinessSiteAboutAppearance
   /** Stable anchor prefix when provided; otherwise each instance receives unique IDs. */
   sectionId?: string
@@ -73,7 +77,7 @@ function aboutStyle(appearance: BusinessSiteAboutAppearance): CSSProperties {
 }
 
 /** Reusable, server-safe presentation. Fetching, routing and Markdown/link policy belong to the application. */
-export function BusinessSiteAbout({
+export function BusinessSiteAbout({ headingLevel,
   headline, description, businessName, eyebrow = 'About us', breadcrumb, sections, actions = [],
   image, hero, cta, appearance = {}, sectionId, className,
 }: BusinessSiteAboutProps) {
@@ -115,35 +119,35 @@ export function BusinessSiteAbout({
       {(who || promise) && <div className="pz-business-about__container pz-business-about__story-grid" data-paired={Boolean(who && promise)}>
         {who && <section className="pz-business-about__story" data-section={who.id} aria-labelledby={headingId(who)}>
           <p className="pz-business-about__eyebrow">Our story</p>
-          <h2 className="pz-business-about__heading" id={headingId(who)}>{who.title}</h2>
+          <BusinessSiteHeading level={who?.headingLevel ?? headingLevel} fallback="h3" className="pz-business-about__heading" id={headingId(who)}>{who.title}</BusinessSiteHeading>
           {copy(who)}
         </section>}
         {promise && <section className="pz-business-about__promise" data-section={promise.id} aria-labelledby={headingId(promise)}>
-          <h2 id={headingId(promise)}><ShieldCheck aria-hidden="true" size={22} />{promise.title}</h2>
+          <BusinessSiteHeading level={promise?.headingLevel ?? headingLevel} fallback="h3" id={headingId(promise)} className="pz-business-about__promise-title"><ShieldCheck aria-hidden="true" size={22} />{promise.title}</BusinessSiteHeading>
           {copy(promise)}
         </section>}
       </div>}
       {motto && <section className="pz-business-about__motto" data-section={motto.id} aria-labelledby={headingId(motto)}>
         <div className="pz-business-about__container">
-          <h2 className="pz-business-about__eyebrow" id={headingId(motto)}>{motto.title}</h2>
+          <BusinessSiteHeading level={motto?.headingLevel ?? headingLevel} fallback="h3" className="pz-business-about__eyebrow" id={headingId(motto)}>{motto.title}</BusinessSiteHeading>
           {copy(motto, 'motto-copy')}
         </div>
       </section>}
       {why && <section className="pz-business-about__why" data-section={why.id} aria-labelledby={headingId(why)}>
         <div className="pz-business-about__container">
           <p className="pz-business-about__eyebrow">{why.title}</p>
-          <h2 className="pz-business-about__heading" id={headingId(why)}>
+          <BusinessSiteHeading level={why?.headingLevel ?? headingLevel} fallback="h2" className="pz-business-about__heading" id={headingId(why)}>
             {businessName?.trim() ? 'What sets ' + businessName.trim() + ' apart' : why.title}
-          </h2>
+          </BusinessSiteHeading>
           {copy(why, 'why-copy')}
         </div>
       </section>}
       {credentials && <section className="pz-business-about__container pz-business-about__credentials"
         data-section={credentials.id} aria-labelledby={headingId(credentials)}>
         <p className="pz-business-about__eyebrow">Our credentials</p>
-        <h2 className="pz-business-about__heading" id={headingId(credentials)}>
+        <BusinessSiteHeading level={credentials?.headingLevel ?? headingLevel} fallback="h3" className="pz-business-about__heading" id={headingId(credentials)}>
           <span className="pz-business-about__credential-icon"><Award aria-hidden="true" size={24} /></span>{credentials.title}
-        </h2>
+        </BusinessSiteHeading>
         {copy(credentials)}
       </section>}
     </article>

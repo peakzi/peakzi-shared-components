@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteValueShowcase } from './BusinessSiteValueShowcase'
 import type { BusinessSiteValueShowcaseAppearance, BusinessSiteValueShowcaseProps } from './helpers/types'
@@ -43,11 +44,12 @@ const meta = {
     <BusinessSiteValueShowcase {...props} appearance={{ font, headingFont, backgroundColor, gradientStartColor, gradientEndColor, accentColor, buttonRadius, density, divider }} />
   ),
   argTypes: {
+    headingLevel: headingControl,
+    itemHeadingLevel: headingControl,
     eyebrow: { control: 'text', description: 'Optional section label above the title. Omit or leave blank to hide.' },
     items: { control: 'object' },
     highlights: { control: 'object' },
     seal: { control: 'object' },
-    headingLevel: { control: 'inline-radio', options: [2, 3] },
     mobileVisibleItems: { control: 'number', description: 'Cards shown before the "Show more" button in narrow containers (640px and below).' },
     showMoreLabel: { control: 'text', description: 'Collapsed button text. {count} is the number of hidden cards, {total} the card count.' },
     showLessLabel: { control: 'text' },
@@ -139,5 +141,5 @@ export const NoIcons: Story = {
 }
 export const Compact: Story = { args: { density: 'compact' } }
 export const WithEyebrow: Story = { args: { eyebrow: 'Why choose us' } }
-export const NestedHeading: Story = { args: { headingLevel: 3 } }
+export const NestedHeading: Story = { args: { headingLevel: 3, itemHeadingLevel: 4 } }
 export const Mobile: Story = { globals: { viewport: { value: 'mobile1', isRotated: false } } }

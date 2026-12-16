@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteReviews } from './BusinessSiteReviews'
 import type { BusinessSiteReviewsAppearance, BusinessSiteReviewsProps } from './helpers/types'
@@ -17,6 +18,8 @@ const meta = {
     <BusinessSiteReviews {...props} appearance={{ font, headingFont, backgroundColor, gradientStartColor, gradientEndColor, buttonRadius, density, motion }} />
   ),
   argTypes: {
+    headingLevel: headingControl,
+    detailsHeadingLevel: headingControl,
     items: { control: 'object' },
     summary: { control: 'object' },
     viewAll: { control: 'object' },

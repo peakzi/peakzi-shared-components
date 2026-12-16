@@ -1,12 +1,16 @@
 'use client'
 
+import { BusinessSiteHeading } from '../../../internal/BusinessSiteHeading'
+
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
+
 import { useEffect, useId, useRef, useState } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { safeHref } from '../../../utils/safeHref'
 
 /** Full copy is always server-rendered: in a dialog, or a native disclosure on the offers page. */
-export function BusinessSiteOfferDetails({ title, href, children }: { title: string; href?: string | undefined; children: ReactNode }) {
+export function BusinessSiteOfferDetails({ headingLevel, title, href, children }: { headingLevel?: BusinessSiteHeadingLevel | undefined; title: string; href?: string | undefined; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLElement>(null)
   const [dialogContentReady, setDialogContentReady] = useState(false)
@@ -47,7 +51,7 @@ export function BusinessSiteOfferDetails({ title, href, children }: { title: str
         if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) close()
       }}>
       <header className="pz-business-offers__details-header">
-        <h3 id={headingId}>{title}</h3>
+        <BusinessSiteHeading level={headingLevel} fallback="h2" className="pz-business-offers__details-title" id={headingId}>{title}</BusinessSiteHeading>
         <button type="button" onClick={close} aria-label="Close offer details"><X size={20} aria-hidden="true" /></button>
       </header>
       <div className="pz-business-offers__details-body">{(fallbackHref || dialogContentReady) && children}</div>

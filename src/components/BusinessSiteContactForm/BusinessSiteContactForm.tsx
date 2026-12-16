@@ -1,5 +1,8 @@
 'use client'
 
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+
+
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, Check, Mail, Phone, User } from 'lucide-react'
 import { Alert } from '../Alert'
@@ -108,7 +111,7 @@ function ContactFormSession({ mediaFirst, ...props }: BusinessSiteContactFormPro
   </Stepper>)
   const introduction = <header className={footerActions && mediaStep ? 'pz-business-contact-form__legend' : 'pz-business-contact-form__intro'}>
     {!footerActions && stepIndicator}
-    <h2 ref={heading} tabIndex={-1} id={`${prefix}-heading`} className={mediaStep ? 'pz-business-contact-form__legend' : undefined}>{screenTitle}</h2>
+    <BusinessSiteHeading level={props.headingLevel} fallback="h3" headingRef={heading} tabIndex={-1} id={`${prefix}-heading`} className={['pz-business-contact-form__title', mediaStep && 'pz-business-contact-form__legend'].filter(Boolean).join(' ')}>{screenTitle}</BusinessSiteHeading>
     {screenDescription.trim() && <p id={`${prefix}-intro-description`} className={mediaStep ? 'pz-business-contact-form__legend' : undefined}>{screenDescription}</p>}
     {!mediaStep && !compact && Object.values(fields).some((field) => field.required) && <p className="pz-business-contact-form__required">Fields marked <span aria-hidden="true">*</span> are required.</p>}
   </header>
@@ -149,7 +152,7 @@ function ContactFormSession({ mediaFirst, ...props }: BusinessSiteContactFormPro
         <div role="status" className="pz-business-contact-form__success-body">
           <span className="pz-business-contact-form__success-icon" aria-hidden="true"><Check size={22} /></span>
           <div>
-            {successTitle.trim() && <h2 id={`${prefix}-success-heading`} className="pz-business-contact-form__success-title">{successTitle}</h2>}
+            {successTitle.trim() && <BusinessSiteHeading level={props.headingLevel} fallback="h3" id={`${prefix}-success-heading`} className="pz-business-contact-form__success-title">{successTitle}</BusinessSiteHeading>}
             <p className="pz-business-contact-form__success-message">{state.message}</p>
           </div>
         </div>

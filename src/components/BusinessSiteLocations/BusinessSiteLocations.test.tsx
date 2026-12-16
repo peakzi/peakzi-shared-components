@@ -27,10 +27,10 @@ describe('BusinessSiteLocations', () => {
     expect(html).toContain('href="https://example.com/book"')
   })
 
-  it('supports a page heading and corresponding card heading levels', () => {
-    render(<BusinessSiteLocations locations={locations} headingLevel="h1" />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Find your local team' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: 'Peru, IN' })).toBeInTheDocument()
+  it('supports independent section and card heading levels', () => {
+    render(<BusinessSiteLocations locations={locations} headingLevel="h4" />)
+    expect(screen.getByRole('heading', { level: 4, name: 'Find your local team' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 3, name: 'Peru, IN' })).toBeInTheDocument()
   })
 
   it('omits unavailable metadata/actions and whitespace-only intro without inventing business data', () => {

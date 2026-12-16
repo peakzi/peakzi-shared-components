@@ -1,5 +1,9 @@
 'use client'
 
+import { BusinessSiteHeading } from '../../../internal/BusinessSiteHeading'
+
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
+
 import { useCallback, useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { X } from 'lucide-react'
 import type { BusinessSiteReview } from '../helpers/types'
@@ -9,12 +13,13 @@ import { ReviewAttribution } from '../review/ReviewAttribution'
 import { HighlightedReviewText } from './HighlightedReviewText'
 
 export interface BusinessSiteReviewDetailsProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   item: BusinessSiteReview
   featured?: boolean
 }
 
 /** Enhance the native fallback disclosure with a dialog, as offer details do. */
-export function BusinessSiteReviewDetails({ item, featured = false }: BusinessSiteReviewDetailsProps) {
+export function BusinessSiteReviewDetails({ headingLevel, item, featured = false }: BusinessSiteReviewDetailsProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLElement>(null)
   const restore = useRef<(() => void) | null>(null)
@@ -71,7 +76,7 @@ export function BusinessSiteReviewDetails({ item, featured = false }: BusinessSi
         if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) close()
       }}>
       <header className="pz-business-reviews__details-header">
-        <h3 id={headingId}>{title}</h3>
+        <BusinessSiteHeading level={headingLevel} fallback="h2" className="pz-business-reviews__details-title" id={headingId}>{title}</BusinessSiteHeading>
         <button type="button" className="pz-business-reviews__details-close" onClick={close} aria-label="Close review details"><X size={20} aria-hidden="true" /></button>
       </header>
       <div className="pz-business-reviews__details-body">{contentReady && <figure className="pz-business-reviews__full-review">

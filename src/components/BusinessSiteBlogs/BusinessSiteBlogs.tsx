@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import { useId } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { safeHref } from '../../utils/safeHref'
@@ -6,7 +7,7 @@ import { BlogListItem } from './list-item/BlogListItem'
 import { blogsStyle } from './helpers/appearance'
 import type { BusinessSiteBlogsProps } from './helpers/types'
 
-export function BusinessSiteBlogs({
+export function BusinessSiteBlogs({ headingLevel, itemHeadingLevel,
   items,
   layout = 'featured',
   title = 'Helpful resources',
@@ -45,7 +46,7 @@ export function BusinessSiteBlogs({
         <div className="pz-business-blogs__header">
           <div>
             {eyebrow.trim() && <p className="pz-business-blogs__eyebrow">{eyebrow}</p>}
-            <h2 id={headingId}>{title.trim() || 'Helpful resources'}</h2>
+            <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-blogs__title" id={headingId}>{title.trim() || 'Helpful resources'}</BusinessSiteHeading>
           </div>
           <span className="pz-business-blogs__count">{blogs.length} {layout === 'grid'
             ? (blogs.length === 1 ? 'article' : 'articles')
@@ -53,18 +54,18 @@ export function BusinessSiteBlogs({
         </div>
         {layout === 'grid' ? (
           <ul className="pz-business-blogs__grid" role="list">
-            {blogs.map((item) => <li key={item.id}><BlogCard item={item} directory fallbackImage={fallbackImage} /></li>)}
+            {blogs.map((item) => <li key={item.id}><BlogCard headingLevel={itemHeadingLevel} item={item} directory fallbackImage={fallbackImage} /></li>)}
           </ul>
         ) : compact ? (
           <ul className="pz-business-blogs__grid" role="list">
-            {blogs.map((item) => <li key={item.id}><BlogCard item={item} /></li>)}
+            {blogs.map((item) => <li key={item.id}><BlogCard headingLevel={itemHeadingLevel} item={item} /></li>)}
           </ul>
         ) : (
           <div className="pz-business-blogs__featured-layout" data-single={remaining.length === 0 ? 'true' : undefined}>
-            <BlogCard item={featured} featured fallbackImage={fallbackImage} />
+            <BlogCard headingLevel={itemHeadingLevel} item={featured} featured fallbackImage={fallbackImage} />
             {remaining.length > 0 && (
               <ol className="pz-business-blogs__list" start={2} role="list">
-                {remaining.map((item, index) => <li key={item.id}><BlogListItem item={item} number={index + 2} /></li>)}
+                {remaining.map((item, index) => <li key={item.id}><BlogListItem headingLevel={itemHeadingLevel} item={item} number={index + 2} /></li>)}
               </ol>
             )}
           </div>

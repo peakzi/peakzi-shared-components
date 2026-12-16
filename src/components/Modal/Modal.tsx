@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
 import {
   type ReactNode,
   type CSSProperties,
@@ -20,6 +22,7 @@ export type ModalSize = 'md' | 'lg' | 'xl'
 // ---------------------------------------------------------------------------
 
 export interface ModalProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   open: boolean
   onClose: () => void
   title?: string
@@ -37,7 +40,7 @@ export interface ModalProps {
   dismissible?: boolean
 }
 
-export function Modal({
+export function Modal({ headingLevel,
   open,
   onClose,
   title,
@@ -131,9 +134,9 @@ export function Modal({
         <div className="pz-modal__header">
           <div className="pz-modal__title-block">
             {title && (
-              <h2 id={labelId} className="pz-modal__title">
+              <BusinessSiteHeading level={headingLevel} fallback="h2" id={labelId} className="pz-modal__title">
                 {title}
-              </h2>
+              </BusinessSiteHeading>
             )}
             {description && (
               <p id={`${labelId}-desc`} className="pz-modal__desc">

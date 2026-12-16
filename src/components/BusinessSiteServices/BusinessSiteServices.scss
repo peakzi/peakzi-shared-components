@@ -19,7 +19,7 @@
   @include label.eyebrow(var(--pz-business-services-font), var(--pz-business-services-text));
 }
 .pz-business-services__title,
-.pz-business-services__group-head :is(h2, h3) {
+.pz-business-services__group-head .pz-business-services__trade-title {
   margin: 0; color: var(--pz-business-services-text);
   font-family: var(--pz-business-services-heading-font); font-weight: 700;
   line-height: 1.3; letter-spacing: -0.025em; overflow-wrap: anywhere;
@@ -27,7 +27,7 @@
 .pz-business-services__title { font-size: clamp(26px, 3vw, 34px); }
 .pz-business-services__group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .pz-business-services__group-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
-.pz-business-services__group-head :is(h2, h3) { font-size: clamp(20px, 2.1vw, 24px); }
+.pz-business-services__group-head .pz-business-services__trade-title { font-size: clamp(20px, 2.1vw, 24px); }
 .pz-business-services__count { font-size: 12px; white-space: nowrap; }
 .pz-business-services__icon {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
@@ -54,10 +54,10 @@
 .pz-business-services[data-density='compact'] {
   .pz-business-services__inner { padding-block: 24px; gap: 20px; }
   .pz-business-services__group { gap: 8px; }
-  .pz-business-services__group-head :is(h2, h3) { font-size: 20px; }
+  .pz-business-services__group-head .pz-business-services__trade-title { font-size: 20px; }
 }
 @container (max-width: 620px) {
   .pz-business-services__inner { padding-inline: 20px; }
-  .pz-business-services__group-head :is(h2, h3) { flex: 1; min-width: 0; font-size: 21px; }
+  .pz-business-services__group-head .pz-business-services__trade-title { flex: 1; min-width: 0; font-size: 21px; }
   .pz-business-services__count { width: 100%; padding-left: 42px; box-sizing: border-box; }
 }

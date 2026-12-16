@@ -5,7 +5,8 @@
   font-family: var(--pz-business-services-font);
 }
 .pz-service-pricing *, .pz-service-pricing *::before, .pz-service-pricing *::after { box-sizing: border-box; }
-.pz-service-pricing :is(h2, h3, h4, p, ul) { margin: 0; }
+.pz-service-pricing :is(p, ul, .pz-service-pricing__title, .pz-service-pricing__tier-name,
+  .pz-service-pricing__perception-title, .pz-service-pricing__included-title, .pz-service-pricing__factor-group-title) { margin: 0; }
 .pz-service-pricing ul { padding: 0; list-style: none; }
 
 // ── Price-intelligence band (dark/gradient) ───────────────────────────────────

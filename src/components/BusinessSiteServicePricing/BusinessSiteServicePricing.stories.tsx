@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteServicePricing } from './BusinessSiteServicePricing'
 import type { BusinessSiteServicePricingSentiment, BusinessSiteServicePricingTier } from './helpers/types'
@@ -41,6 +42,12 @@ const sentiments: BusinessSiteServicePricingSentiment[] = [
 ]
 
 const meta = {
+  argTypes: {
+    headingLevel: headingControl,
+    itemHeadingLevel: headingControl,
+    perceptionHeadingLevel: headingControl,
+    nestedHeadingLevel: headingControl,
+  },
   title: 'Components/Business Site/Service Pricing',
   component: BusinessSiteServicePricing,
   tags: ['autodocs'],

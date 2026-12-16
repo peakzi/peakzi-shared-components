@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteAbout } from './BusinessSiteAbout'
 
@@ -10,6 +11,7 @@ const meta = {
     docs: { description: { component: 'Reusable server-rendered About presentation. The application supplies company content, validated actions, optional About-specific photo, breadcrumb and website appearance. The hero accepts the website inner-page settings and palette, with the page surface as its default. Missing photos and sections leave no placeholders. The component makes no API requests and does not select homepage images.' } },
   },
   argTypes: {
+    headingLevel: headingControl,
     appearance: { control: 'object' },
     sections: { control: 'object' },
     actions: { control: 'object' },

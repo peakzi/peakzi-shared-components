@@ -24,7 +24,7 @@
   margin: 0 0 16px;
 }
 
-.pz-business-faq h2 {
+.pz-business-faq .pz-business-faq__title {
   margin: 0;
   color: var(--pz-business-faq-text);
   font-family: var(--pz-business-faq-heading-font);
@@ -49,7 +49,7 @@
   color: var(--pz-business-faq-contact-text);
 }
 
-.pz-business-faq__contact h3 {
+.pz-business-faq__contact .pz-business-faq__contact-title {
   margin: 0;
   color: inherit;
   font-family: var(--pz-business-faq-heading-font);
@@ -209,14 +209,14 @@
 }
 
 .pz-business-faq[data-density='compact'] .pz-business-faq__inner { gap: 28px; padding-block: 28px; }
-.pz-business-faq[data-density='compact'] h2 { font-size: clamp(26px, 3vw, 34px); }
+.pz-business-faq[data-density='compact'] .pz-business-faq__title { font-size: clamp(26px, 3vw, 34px); }
 .pz-business-faq[data-density='compact'] .pz-business-faq__contact { margin-top: 20px; padding: 20px; }
 .pz-business-faq[data-density='compact'] summary { padding-block: 14px; font-size: 16px; }
 .pz-business-faq[data-density='compact'] .pz-business-faq__answer { padding-bottom: 16px; }
 
 @media (max-width: 760px) {
   .pz-business-faq__inner { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-inline: 20px; }
-  .pz-business-faq h2 { font-size: 28px; }
+  .pz-business-faq .pz-business-faq__title { font-size: 28px; }
   .pz-business-faq__contact { padding: 20px; }
   .pz-business-faq__actions a { flex: 1 1 auto; }
   .pz-business-faq__item summary { gap: 12px; font-size: 17px; padding-block: 16px; }
@@ -226,7 +226,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
-.pz-business-faq[data-layout='stack'] h2 { font-size: clamp(23px, 2.2vw, 28px); text-wrap: pretty; }
+.pz-business-faq[data-layout='stack'] .pz-business-faq__title { font-size: clamp(23px, 2.2vw, 28px); text-wrap: pretty; }
 .pz-business-faq[data-layout='stack'] .pz-business-faq__intro { margin-top: 8px; font-size: 13px; }
 .pz-business-faq[data-layout='stack'] .pz-business-faq__list {
   min-width: 0;
@@ -252,4 +252,10 @@
 // Settle the answer height before scrolling to its question; retain the existing opacity fade.
 .pz-business-faq[data-motion='subtle'] .pz-business-faq__list[data-reveal-on-open='true'] .pz-business-faq__item::details-content {
   transition-property: opacity, content-visibility;
+}
+
+/* The chosen question heading keeps the existing summary typography and layout. */
+.pz-business-faq__question {
+  display: flex; flex: 1; align-items: flex-start; justify-content: space-between;
+  gap: inherit; min-width: 0; margin: 0; color: inherit; font: inherit;
 }

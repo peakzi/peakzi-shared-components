@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import { servicesStyle } from '../BusinessSiteServices/helpers/appearance'
 import { PricingFooter } from './footer/PricingFooter'
 import { pricingLede, pricingStats, resolveFairValue, showPerception, usableSentiments } from './helpers/summary'
@@ -8,7 +9,7 @@ import { PriceStats } from './stats/PriceStats'
 import { TierCard } from './tier-card/TierCard'
 import './BusinessSiteServicePricing.scss'
 
-export function BusinessSiteServicePricing({
+export function BusinessSiteServicePricing({ headingLevel, itemHeadingLevel, perceptionHeadingLevel, nestedHeadingLevel,
   isLoading = false,
   businessName,
   shortBusinessName,
@@ -47,13 +48,13 @@ export function BusinessSiteServicePricing({
         <div className="pz-service-pricing__intel-header">
           <div className="pz-service-pricing__intel-lead">
             <span className="pz-service-pricing__eyebrow">{eyebrow?.trim() || `Pricing · ${service}`}</span>
-            <h2 id={headingId} className="pz-service-pricing__title">{title}</h2>
+            <BusinessSiteHeading level={headingLevel} fallback="h3" id={headingId} className="pz-service-pricing__title">{title}</BusinessSiteHeading>
             {!isLoading && <p className="pz-service-pricing__lede">{pricingLede(service, tiers, tierViews)}</p>}
           </div>
           <PriceStats isLoading={isLoading} stats={pricingStats(vsMarketPercentage, resolvedFairValue)} />
         </div>
         {!isLoading && showPerception(ratings.length, resolvedFairValue) && (
-          <PerceptionBars
+          <PerceptionBars headingLevel={perceptionHeadingLevel}
             shortName={shortBusinessName?.trim() || businessName}
             sentiments={ratings}
             title={perceptionTitle}
@@ -70,7 +71,7 @@ export function BusinessSiteServicePricing({
         ) : (
           <>
             <div className="pz-service-pricing__tiers" data-count={tierViews.length}>
-              {tierViews.map((view, index) => <TierCard view={view} key={index} />)}
+              {tierViews.map((view, index) => <TierCard headingLevel={itemHeadingLevel} nestedHeadingLevel={nestedHeadingLevel} view={view} key={index} />)}
             </div>
             <PricingFooter businessName={businessName} hasPrices={tierViews.some((view) => view.hasPrice)} phoneHref={phoneHref} />
           </>

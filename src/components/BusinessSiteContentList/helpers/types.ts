@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { ReactNode } from 'react'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
@@ -47,6 +48,9 @@ export interface BusinessSiteContentListAppearance {
 }
 
 export interface BusinessSiteContentListProps {
+  contentType?: 'blogs' | 'faqs' | 'careers' | undefined
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   items: readonly BusinessSiteContentListItem[]
   title?: string
   eyebrow?: string

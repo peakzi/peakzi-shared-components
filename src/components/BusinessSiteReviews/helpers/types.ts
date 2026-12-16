@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
 export type BusinessSiteReviewsCompactHeader = 'summary' | 'heading-only'
@@ -38,6 +39,8 @@ export interface BusinessSiteReviewsAppearance {
 }
 
 export interface BusinessSiteReviewsProps {
+  detailsHeadingLevel?: BusinessSiteHeadingLevel | undefined
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   items: readonly BusinessSiteReview[]
   title?: string
   eyebrow?: string

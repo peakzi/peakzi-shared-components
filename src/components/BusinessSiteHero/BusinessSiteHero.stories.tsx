@@ -81,6 +81,7 @@ const meta = {
     />
   ),
   argTypes: {
+
     layout: { control: 'inline-radio', options: ['flat', 'split', 'background'] },
     imageFit: { control: 'inline-radio', options: ['cover', 'contain'], description: 'Contain shows the entire image, with empty space when its aspect ratio differs from the frame.' },
     imageBackdrop: { control: 'inline-radio', options: ['solid', 'blur'], description: 'In split or background + contain mode, fill the surrounding space with a blurred copy of the image.' },

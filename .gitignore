@@ -9,3 +9,6 @@ coverage/
 *.tsbuildinfo
 
 *storybook.log
+
+# Local planning documents at the repository root.
+/*.txt

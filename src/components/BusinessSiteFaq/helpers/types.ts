@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { ReactNode } from 'react'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
@@ -24,6 +25,7 @@ export interface BusinessSiteFaqAction {
 }
 
 export interface BusinessSiteFaqContact {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   title: string
   description?: string
   actions?: readonly BusinessSiteFaqAction[]
@@ -56,6 +58,8 @@ export interface BusinessSiteFaqAppearance {
 }
 
 export interface BusinessSiteFaqProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   items: readonly BusinessSiteFaqItem[]
   title?: string
   eyebrow?: string

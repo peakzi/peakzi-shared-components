@@ -22,7 +22,7 @@
 .pz-business-contact-form *, .pz-business-contact-form *::before, .pz-business-contact-form *::after { box-sizing: border-box; }
 .pz-business-contact-form__layout { display: grid; gap: 26px; min-width: 0; padding: 32px; }
 .pz-business-contact-form__intro { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.pz-business-contact-form .pz-business-contact-form__intro h2 {
+.pz-business-contact-form .pz-business-contact-form__intro .pz-business-contact-form__title {
   margin: 0;
   color: inherit;
   font-family: var(--pz-contact-form-heading-font);
@@ -386,7 +386,7 @@
 // Compact keeps the full disclosure readable while reducing nonessential copy and spacing.
 .pz-business-contact-form[data-density='compact'] .pz-business-contact-form__layout { gap: 16px; padding: 22px; }
 .pz-business-contact-form[data-density='compact'] .pz-business-contact-form__intro { gap: 4px; }
-.pz-business-contact-form[data-density='compact'] .pz-business-contact-form__intro h2 { font-size: 21px; line-height: 1.2; letter-spacing: -.015em; }
+.pz-business-contact-form[data-density='compact'] .pz-business-contact-form__intro .pz-business-contact-form__title { font-size: 21px; line-height: 1.2; letter-spacing: -.015em; }
 .pz-business-contact-form[data-density='compact'] .pz-business-contact-form__intro p { font-size: 15px; line-height: 1.5; }
 .pz-business-contact-form[data-density='compact'] .pz-business-contact-form__fields { gap: 12px; }
 .pz-business-contact-form[data-density='compact'] .pz-field { gap: 5px; }
@@ -400,7 +400,7 @@
 // Respond to the host's available width, including hero columns and modal bodies.
 @container business-contact (max-width: 24rem) {
   .pz-business-contact-form[data-density] .pz-business-contact-form__layout { padding: 18px; }
-  .pz-business-contact-form[data-density='comfortable'] .pz-business-contact-form__intro h2 { font-size: 23px; }
+  .pz-business-contact-form[data-density='comfortable'] .pz-business-contact-form__intro .pz-business-contact-form__title { font-size: 23px; }
 }
 @container business-contact (min-width: 25rem) {
   .pz-business-contact-form[data-density='compact'] .pz-business-contact-form__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -418,7 +418,7 @@
     padding-inline-end: 40px;
     border-inline-end: 1px solid var(--pz-contact-form-border);
   }
-  .pz-business-contact-form[data-density='comfortable'] .pz-business-contact-form__intro h2 { font-size: 32px; }
+  .pz-business-contact-form[data-density='comfortable'] .pz-business-contact-form__intro .pz-business-contact-form__title { font-size: 32px; }
 }
 
 // Confirmation replaces both form columns, including the introduction.
@@ -494,7 +494,7 @@
 .pz-business-contact-form[data-step='media'] .pz-business-contact-form__layout { display: block; padding: var(--space-3); }
 .pz-business-contact-form__attachment-picker[data-presentation='tiles'] { display: grid; gap: var(--space-3); }
 .pz-business-contact-form__attachment-intro { display: grid; gap: var(--space-1); }
-.pz-business-contact-form__attachment-intro h3 { margin: 0; color: var(--pz-contact-form-text); font-family: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: 1.4; }
+.pz-business-contact-form__attachment-intro .pz-business-contact-form__attachment-title { margin: 0; color: var(--pz-contact-form-text); font-family: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: 1.4; }
 .pz-business-contact-form__attachment-intro p { margin: 0; color: var(--pz-contact-form-text-2); font-size: var(--text-xs); line-height: 1.5; }
 .pz-business-contact-form__attachment-intro p + p { margin-block-start: var(--space-1); }
 .pz-business-contact-form__attachment-intro strong { color: var(--pz-contact-form-text); font-weight: var(--weight-bold); }

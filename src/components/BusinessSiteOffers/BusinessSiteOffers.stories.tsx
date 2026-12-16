@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteOffers } from './BusinessSiteOffers'
 import type { BusinessSiteOffersAppearance, BusinessSiteOffersProps } from './helpers/types'
@@ -16,6 +17,9 @@ const meta = {
     <BusinessSiteOffers {...props} appearance={{ font, headingFont, backgroundColor, textColor, accentColor, cardBackgroundColor, cardGradientEndColor, cardTextColor, cardAccentColor, buttonRadius, density, motion }} />
   ),
   argTypes: {
+    headingLevel: headingControl,
+    itemHeadingLevel: headingControl,
+    detailsHeadingLevel: headingControl,
     items: { control: 'object' },
     layout: { control: 'inline-radio', options: ['carousel', 'grid'] },
     preview: { control: 'boolean' },

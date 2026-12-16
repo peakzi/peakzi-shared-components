@@ -1,15 +1,17 @@
+import { BusinessSiteHeading } from '../../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import { safeHref } from '../../../utils/safeHref'
 import { BlogMetadata } from '../metadata/BlogMetadata'
 import type { BusinessSiteBlog } from '../helpers/types'
 
-export function BlogListItem({ item, number }: { item: BusinessSiteBlog; number: number }) {
+export function BlogListItem({ headingLevel, item, number }: { headingLevel?: BusinessSiteHeadingLevel | undefined; item: BusinessSiteBlog; number: number }) {
   const href = safeHref(item.href)
   const newTab = item.newTab === true && !!href && /^https?:\/\//i.test(href)
   const content = (
     <>
       <span className="pz-business-blogs__number" aria-hidden="true">{String(number).padStart(2, '0')}</span>
       <div className="pz-business-blogs__list-content">
-        <h3>{item.title}</h3>
+        <BusinessSiteHeading level={headingLevel} fallback="h6" className="pz-business-blogs__item-title">{item.title}</BusinessSiteHeading>
         <BlogMetadata item={item} />
       </div>
     </>

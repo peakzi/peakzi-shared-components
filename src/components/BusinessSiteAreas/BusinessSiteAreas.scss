@@ -37,7 +37,7 @@
   margin: 0 0 6px;
 }
 
-.pz-business-areas__heading :is(h1, h2) {
+.pz-business-areas__heading .pz-business-areas__title {
   margin: 0;
   color: var(--pz-business-areas-text);
   font-family: var(--pz-business-areas-heading-font);
@@ -192,7 +192,7 @@
 .pz-business-areas[data-density='compact'] {
   .pz-business-areas__inner { padding: 20px 24px; }
   .pz-business-areas__heading { padding-bottom: 12px; margin-bottom: 8px; }
-  .pz-business-areas__heading :is(h1, h2) { font-size: clamp(24px, 2.5cqw, 30px); }
+  .pz-business-areas__heading .pz-business-areas__title { font-size: clamp(24px, 2.5cqw, 30px); }
   p.pz-business-areas__eyebrow { margin-bottom: 6px; }
   .pz-business-areas__grid { gap: 0 8px; }
   :is(a, button, span).pz-business-areas__tile { min-height: 34px; padding: 5px 8px; font-size: 14px; }
@@ -219,7 +219,7 @@
   .pz-business-areas[data-layout][data-density] {
     .pz-business-areas__inner { padding: 20px; }
     .pz-business-areas__heading { gap: 12px; }
-    .pz-business-areas__heading :is(h1, h2) { font-size: 26px; }
+    .pz-business-areas__heading .pz-business-areas__title { font-size: 26px; }
     .pz-business-areas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
     :is(a, button, span).pz-business-areas__tile { padding-inline: 6px; font-size: 14px; }
     .pz-business-areas__map { height: 220px; }
@@ -319,7 +319,7 @@
   }
   .pz-business-areas__heading > div:first-child { display: contents; }
   p.pz-business-areas__eyebrow { grid-area: eyebrow; margin: 0; color: var(--pz-business-areas-heading-text); }
-  .pz-business-areas__heading :is(h1, h2) {
+  .pz-business-areas__heading .pz-business-areas__title {
     grid-area: title;
     color: var(--pz-business-areas-heading-text);
     font-size: clamp(22px, 2cqw, 26px);
@@ -367,7 +367,7 @@
     --pz-business-areas-panel-padding: 16px;
     .pz-business-areas__inner { column-gap: 16px; padding-block: 16px; }
     .pz-business-areas__map { min-height: 320px; }
-    .pz-business-areas__heading :is(h1, h2) { font-size: 22px; }
+    .pz-business-areas__heading .pz-business-areas__title { font-size: 22px; }
     .pz-business-areas__grid { max-height: none; }
     .pz-business-areas__tile { min-height: 36px; }
   }

@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
 import { BusinessSiteActionLabel, businessSiteActionAriaLabel } from '../../internal/BusinessSiteActionLabel'
 import { useId, type CSSProperties } from 'react'
 import { Button } from '../Button'
@@ -42,6 +44,7 @@ export interface BusinessSiteCtaAppearance {
 }
 
 export interface BusinessSiteCtaProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   title: string
   description?: string
   actions: readonly BusinessSiteCtaAction[]
@@ -93,7 +96,7 @@ function ctaStyle(appearance: BusinessSiteCtaAppearance, variant: BusinessSiteCt
 }
 
 /** Server-safe CTA presentation. The consuming application supplies business data and placement. */
-export function BusinessSiteCta({ title, description, actions, appearance = {}, variant = 'service-desk', placement, sectionId, className }: BusinessSiteCtaProps) {
+export function BusinessSiteCta({ headingLevel, title, description, actions, appearance = {}, variant = 'service-desk', placement, sectionId, className }: BusinessSiteCtaProps) {
   const headingId = `${useId()}-cta-heading`
   const seen = new Set<string>()
   const links = actions.flatMap((action) => {
@@ -122,7 +125,7 @@ export function BusinessSiteCta({ title, description, actions, appearance = {}, 
     data-motion={appearance.motion === 'subtle' ? 'subtle' : 'none'} data-motion-section style={ctaStyle(appearance, layout)}>
     <div className="pz-business-cta__panel">
       <div className="pz-business-cta__copy" data-motion-reveal>
-        <h2 id={headingId}>{title}</h2>
+        <BusinessSiteHeading level={headingLevel} fallback="h6" className="pz-business-cta__title" id={headingId}>{title}</BusinessSiteHeading>
         {description?.trim() && <p>{description}</p>}
       </div>
       <div className="pz-business-cta__actions" data-motion-reveal>

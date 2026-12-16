@@ -49,7 +49,7 @@ describe('BusinessSiteFaq', () => {
   })
   it('includes every question and answer in the server HTML, with the first answer open', () => {
     const html = renderToStaticMarkup(<BusinessSiteFaq items={items} />)
-    expect(html).toContain('<h2')
+    expect(html).toContain('<h3')
     expect(html).not.toContain('<h1')
     expect(html).toContain('How do I request an estimate?')
     expect(html).toContain('Call our team to discuss the work.')
@@ -78,7 +78,7 @@ describe('BusinessSiteFaq', () => {
 
   it('stacks both toggle icons in one decorative wrapper so CSS can turn one into the other', () => {
     const { container } = render(<BusinessSiteFaq items={items} />)
-    const icons = container.querySelectorAll('summary > .pz-business-faq__icon')
+    const icons = container.querySelectorAll('summary > .pz-business-faq__question > .pz-business-faq__icon')
     expect(icons).toHaveLength(2)
     for (const icon of icons) {
       expect(icon).toHaveAttribute('aria-hidden', 'true')

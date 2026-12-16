@@ -23,8 +23,8 @@ describe('BusinessSiteOffers', () => {
   it('renders semantic offer content and real links in initial server HTML', () => {
     const html = renderToStaticMarkup(<BusinessSiteOffers items={items} />)
     expect(html).toContain('<article')
-    expect(html).toContain('<h2')
-    expect(html).toContain('<h3>System replacement</h3>')
+    expect(html).toContain('<h3')
+    expect(html).toContain('<h3 class="pz-business-offers__item-title">System replacement</h3>')
     expect(html).toContain('Installation included')
     expect(html).toContain('One offer per visit.')
     expect(html).toContain('Mention the code when scheduling.')

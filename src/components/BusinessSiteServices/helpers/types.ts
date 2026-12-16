@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
 export interface BusinessSiteServiceTier {
@@ -54,6 +55,9 @@ export interface BusinessSiteServicesLink {
 }
 
 export interface BusinessSiteServicesProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  tradeHeadingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   groups: readonly BusinessSiteServiceGroup[]
   title?: string
   eyebrow?: string

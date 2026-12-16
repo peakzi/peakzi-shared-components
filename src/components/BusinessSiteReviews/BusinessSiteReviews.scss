@@ -42,7 +42,7 @@
   margin: 0 0 12px;
 }
 
-.pz-business-reviews h2 {
+.pz-business-reviews .pz-business-reviews__title {
   margin: 0;
   color: var(--pz-business-reviews-text);
   font-family: var(--pz-business-reviews-heading-font);
@@ -157,7 +157,7 @@
 .pz-business-reviews__details[open] { display: flex; flex-direction: column; gap: var(--space-4); }
 .pz-business-reviews__details::backdrop { background: var(--surface-overlay); }
 .pz-business-reviews__details-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); flex-shrink: 0; }
-.pz-business-reviews__details-header h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: var(--pz-business-reviews-heading-font); font-size: var(--text-lg); color: inherit; }
+.pz-business-reviews__details-header .pz-business-reviews__details-title { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: var(--pz-business-reviews-heading-font); font-size: var(--text-lg); color: inherit; }
 .pz-business-reviews__details-close { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: var(--space-12); block-size: var(--space-12); padding: var(--space-2); border: 0; background: transparent; color: inherit; cursor: pointer; }
 .pz-business-reviews__details-body { min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; }
 .pz-business-reviews__full-review { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; }
@@ -195,7 +195,7 @@
 
   .pz-business-reviews__heading { flex: 1 1 auto; min-width: 0; }
   .pz-business-reviews__eyebrow { margin-bottom: var(--space-2); }
-  h2 { font-size: var(--text-xl); }
+  .pz-business-reviews__title { font-size: var(--text-xl); }
   .pz-business-reviews__summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
   .pz-business-reviews__summary p { margin: 0; }
   .pz-business-reviews__rating-value { font-size: var(--text-xl); }

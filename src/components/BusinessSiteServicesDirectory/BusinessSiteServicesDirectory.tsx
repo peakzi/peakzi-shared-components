@@ -1,5 +1,9 @@
 'use client'
 
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+
+import { type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
+
 import { useId, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, Search, X } from 'lucide-react'
 import { safeHref } from '../../utils/safeHref'
@@ -13,7 +17,9 @@ export interface BusinessSiteServicesDirectoryProps {
   title?: string
   eyebrow?: string
   intro?: string
-  headingLevel?: 'h1' | 'h2'
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  tradeHeadingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   /** Hide the repeated introduction when a page hero already provides the main heading. Counts and search remain visible. */
   showHeading?: boolean
   appearance?: BusinessSiteServicesAppearance
@@ -28,7 +34,7 @@ function searchable(value: string): string {
 /** A price-free directory. Every service link is server-rendered; hydration only
  * enhances search. The existing homepage Services component stays unchanged. */
 export function BusinessSiteServicesDirectory({ groups, title = 'Our services', eyebrow, intro,
-  headingLevel = 'h2', showHeading = true, appearance = {}, sectionId, className }: BusinessSiteServicesDirectoryProps) {
+  headingLevel = 'h2', tradeHeadingLevel, itemHeadingLevel, showHeading = true, appearance = {}, sectionId, className }: BusinessSiteServicesDirectoryProps) {
   const generatedId = useId()
   const baseId = sectionId || `services-directory-${generatedId.replace(/:/g, '')}`
   const [query, setQuery] = useState('')
@@ -47,9 +53,6 @@ export function BusinessSiteServicesDirectory({ groups, title = 'Our services', 
   })
   const total = catalogue.reduce((count, group) => count + group.services.length, 0)
   const matches = filtered.reduce((count, group) => count + group.services.length, 0)
-  const Heading = headingLevel
-  const TradeHeading = headingLevel === 'h1' || !showHeading ? 'h2' : 'h3'
-  const ServiceHeading = TradeHeading === 'h2' ? 'h3' : 'h4'
   const clear = () => { setQuery(''); input.current?.focus() }
 
   return <section id={baseId} className={['pz-services-directory', className].filter(Boolean).join(' ')}
@@ -60,7 +63,7 @@ export function BusinessSiteServicesDirectory({ groups, title = 'Our services', 
         <div className="pz-services-directory__intro">
           {showHeading && <>
             {eyebrow?.trim() && <p className="pz-services-directory__eyebrow">{eyebrow.trim()}</p>}
-            <Heading id={`${baseId}-heading`}>{title}</Heading>
+            <BusinessSiteHeading level={headingLevel} fallback="h2" className="pz-services-directory__title" id={`${baseId}-heading`}>{title}</BusinessSiteHeading>
             {intro?.trim() && <p className="pz-services-directory__description">{intro.trim()}</p>}
           </>}
           <p className="pz-services-directory__inventory">{total} {total === 1 ? 'service' : 'services'}
@@ -92,13 +95,13 @@ export function BusinessSiteServicesDirectory({ groups, title = 'Our services', 
           className="pz-services-directory__group" data-filtered={words.length > 0 ? 'true' : undefined} aria-labelledby={`${group.anchor}-heading`}>
           <header className="pz-services-directory__trade">
             <span className="pz-services-directory__trade-icon" aria-hidden="true">{tradeIcon(group.trade, group.iconName)}</span>
-            <TradeHeading id={`${group.anchor}-heading`}>{group.title?.trim() || group.trade}</TradeHeading>
+            <BusinessSiteHeading level={tradeHeadingLevel} fallback="h2" className="pz-services-directory__trade-title" id={`${group.anchor}-heading`}>{group.title?.trim() || group.trade}</BusinessSiteHeading>
             <p className="pz-services-directory__trade-count"><strong>{group.services.length}</strong>
               {words.length ? ' matching' : ''} {group.services.length === 1 ? 'service' : 'services'}</p>
           </header>
           <ul className="pz-services-directory__list">{group.services.map((service) => {
             const href = safeHref(service.href)
-            const content = <><div><ServiceHeading>{service.title}</ServiceHeading>
+            const content = <><div><BusinessSiteHeading level={itemHeadingLevel} fallback="h3" className="pz-services-directory__item-title">{service.title}</BusinessSiteHeading>
               {service.summary?.trim() && <p>{service.summary.trim()}</p>}</div>
               {href && <ArrowUpRight size={19} aria-hidden="true" />}</>
             return <li key={service.id}>{href

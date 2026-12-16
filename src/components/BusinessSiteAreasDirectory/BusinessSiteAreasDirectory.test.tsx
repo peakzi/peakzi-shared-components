@@ -17,9 +17,9 @@ describe('BusinessSiteAreasDirectory', () => {
       intro="  <script>Find your city</script>  " />)
     expect(html).toContain('&lt;script&gt;Find your city&lt;/script&gt;')
     expect(html).not.toContain('<script>Find your city</script>')
-    expect(html.indexOf('<h1>API areas</h1>')).toBeLessThan(html.indexOf('pz-business-areas__intro'))
+    expect(html.indexOf('<h3 class="pz-business-areas__title">API areas</h3>')).toBeLessThan(html.indexOf('pz-business-areas__intro'))
     expect(html.indexOf('pz-business-areas__intro')).toBeLessThan(html.indexOf('type="search"'))
-    expect(html.match(/<h1\b/g)).toHaveLength(1)
+    expect(html.match(/<h3\b/g)).toHaveLength(1)
   })
 
   it('reserves no introduction space when copy is missing or blank', () => {
@@ -30,11 +30,11 @@ describe('BusinessSiteAreasDirectory', () => {
   it('renders one heading and search before one map, followed by the city list in reading order', () => {
     const map = () => <div role="region" aria-label="Service area map">Map</div>
     const html = renderToStaticMarkup(<BusinessSiteAreasDirectory areas={areas} renderMap={map} />)
-    expect(html.indexOf('<h1>')).toBeLessThan(html.indexOf('type="search"'))
+    expect(html.indexOf('<h3 ')).toBeLessThan(html.indexOf('type="search"'))
     expect(html.indexOf('type="search"')).toBeLessThan(html.indexOf('aria-label="Service area map"'))
     expect(html.indexOf('aria-label="Service area map"')).toBeLessThan(html.indexOf('aria-label="Cities served"'))
     render(<BusinessSiteAreasDirectory areas={areas} renderMap={map} />)
-    const heading = screen.getByRole('heading', { level: 1 })
+    const heading = screen.getByRole('heading', { level: 3 })
     const search = screen.getByRole('searchbox', { name: 'Search cities' })
     const mapRegion = screen.getByRole('region', { name: 'Service area map' })
     const list = screen.getByRole('list', { name: 'Cities served' })
@@ -43,9 +43,9 @@ describe('BusinessSiteAreasDirectory', () => {
     expect(mapRegion.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('renders all city names in initial HTML with one H1 and favorites first in bold', () => {
+  it('renders all city names in initial HTML with one section heading and favorites first in bold', () => {
     const html = renderToStaticMarkup(<BusinessSiteAreasDirectory areas={areas} title="Service areas" />)
-    expect(html).toContain('<h1>Service areas</h1>')
+    expect(html).toContain('<h3 class="pz-business-areas__title">Service areas</h3>')
     expect(html).toContain('<strong>Cave Spring, VA</strong>')
     expect(html).toContain('<strong>Roanoke, VA</strong>')
     expect(html.indexOf('Cave Spring, VA')).toBeLessThan(html.indexOf('Roanoke, VA'))
@@ -114,7 +114,7 @@ describe('BusinessSiteAreasDirectory', () => {
   it('supports a subordinate heading when the page already has a hero H1', () => {
     const html = renderToStaticMarkup(<><h1>Page hero</h1><BusinessSiteAreasDirectory areas={areas} title="Cities we serve" headingLevel="h2" /></>)
     expect(html.match(/<h1\b/g)).toHaveLength(1)
-    expect(html).toContain('<h2>Cities we serve</h2>')
+    expect(html).toContain('<h2 class="pz-business-areas__title">Cities we serve</h2>')
     expect(html).toContain('type="search"')
     expect(html).toContain('Salem, VA')
   })

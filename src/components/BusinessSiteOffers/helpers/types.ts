@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
 export interface BusinessSiteOffer {
@@ -31,6 +32,9 @@ export interface BusinessSiteOffersAppearance {
 }
 
 export interface BusinessSiteOffersProps {
+  detailsHeadingLevel?: BusinessSiteHeadingLevel | undefined
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   items: readonly BusinessSiteOffer[]
   layout?: 'carousel' | 'grid'
   /** Short cards with server-rendered full details; native disclosure is the fallback when viewAll is absent. */

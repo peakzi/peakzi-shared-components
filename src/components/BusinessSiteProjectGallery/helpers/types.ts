@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
 export interface BusinessSiteProjectImage {
@@ -29,6 +30,7 @@ export interface BusinessSiteProjectGalleryAppearance {
 }
 
 export interface BusinessSiteProjectGalleryProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   items: readonly BusinessSiteProjectImage[]
   title?: string
   eyebrow?: string

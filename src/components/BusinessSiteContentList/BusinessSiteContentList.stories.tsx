@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteContentList } from './BusinessSiteContentList'
 import type {
@@ -60,6 +61,9 @@ const meta = {
     />
   ),
   argTypes: {
+    headingLevel: headingControl,
+    itemHeadingLevel: headingControl,
+    contentType: { control: 'select', options: ['blogs', 'faqs', 'careers'] },
     items: { control: 'object' },
     viewAll: { control: 'object' },
     density: { control: 'inline-radio', options: ['comfortable', 'compact'] },
