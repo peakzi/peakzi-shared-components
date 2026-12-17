@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { BusinessSiteWhyChooseUs } from './BusinessSiteWhyChooseUs'
 
 const items = [
-  { id: 'owner', title: 'Owner-led service', description: 'Talk directly with the owner.', iconName: 'user' },
-  { id: 'care', title: 'Care for your home', description: 'A tidy work area.', iconName: 'shield' },
+  { id: 'owner', title: 'Owner-led service', description: 'Talk directly with the owner.' },
+  { id: 'care', title: 'Care for your home', description: 'A tidy work area.' },
 ] as const
 
 describe('BusinessSiteWhyChooseUs', () => {
@@ -19,9 +19,32 @@ describe('BusinessSiteWhyChooseUs', () => {
     expect(within(section).getByRole('heading', { level: 2 })).toHaveTextContent('Why choose us')
     expect(within(section).getAllByRole('heading', { level: 3 })).toHaveLength(2)
     expect(within(section).getAllByRole('listitem')).toHaveLength(2)
-    expect(container.querySelectorAll('.pz-business-why__icon[aria-hidden="true"]')).toHaveLength(2)
+    expect(container.querySelectorAll('.pz-business-why__badge[aria-hidden="true"]')).toHaveLength(2)
+    expect(container.querySelector('.pz-business-why__icon')).toBeNull()
     expect(screen.getByText('Your local team.').tagName).toBe('P')
     expect(container.querySelector('a,button')).toBeNull()
+  })
+
+  it('uses an optional icon in place of the number, inside the same decorative badge', () => {
+    const { container }=render(<BusinessSiteWhyChooseUs title="Why" items={[{ ...items[0], iconName:'user' },items[1]]} />)
+    const badges=container.querySelectorAll('.pz-business-why__badge')
+    expect(badges[0]).toHaveAttribute('aria-hidden','true')
+    expect(badges[0]?.querySelector('.pz-business-why__icon')).toBeInTheDocument()
+    expect(badges[0]?.querySelector('.pz-business-why__number')).toBeNull()
+    expect(badges[1]).toHaveTextContent('02')
+    expect(screen.getByRole('article',{ name:'Owner-led service' })).toBeInTheDocument()
+  })
+
+  it.each(['comfortable','compact'] as const)('keeps a single ordered copy with heading/number grouped for responsive %s layouts', density => {
+    const { container }=render(<BusinessSiteWhyChooseUs title="Why" items={items} appearance={{ density }} />)
+    expect(container.querySelectorAll('.pz-business-why__items')).toHaveLength(1)
+    expect(screen.getAllByRole('article')).toHaveLength(items.length)
+    for(const article of screen.getAllByRole('article')) {
+      const group=article.querySelector('.pz-business-why__item-heading')
+      expect(group?.querySelector('.pz-business-why__badge')).toBeInTheDocument()
+      expect(group?.querySelector('.pz-business-why__item-title')).toBeInTheDocument()
+      expect(article.querySelector('.pz-business-why__description')?.parentElement).toBe(article)
+    }
   })
 
   it.each(['h2','h3','h4','h5','h6',2,3,4,5,6] as const)('supports independent %s topic and section headings without changing title styling', level => {

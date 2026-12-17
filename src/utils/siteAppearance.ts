@@ -66,12 +66,28 @@ export function safeColor(value: unknown, fallback: string): string {
   )
 }
 
-function luminance(hex: string): number {
-  const channels = [1, 3, 5].map((index) => {
-    const value = Number.parseInt(hex.slice(index, index + 2), 16) / 255
+function rgbLuminance(rgb: readonly number[]): number {
+  const channels = rgb.map((channel) => {
+    const value = channel / 255
     return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
   })
   return channels[0]! * 0.2126 + channels[1]! * 0.7152 + channels[2]! * 0.0722
+}
+
+function channels(hex: string): number[] {
+  return [1, 3, 5].map(index => Number.parseInt(hex.slice(index, index + 2), 16))
+}
+
+function luminance(hex: string): number {
+  return rgbLuminance(channels(hex))
+}
+
+/** Mix normalized, opaque hex theme colors; callers sanitize them with safeColor. */
+export function mixColors(foreground: string, background: string, weight: number): string {
+  const front = channels(foreground), back = channels(background)
+  const amount = Number.isFinite(weight) ? Math.min(1, Math.max(0, weight)) : 0
+  const rgb = front.map((value, index) => Math.round(value * amount + back[index]! * (1 - amount)))
+  return rgbHex(rgb[0]!, rgb[1]!, rgb[2]!)
 }
 
 function contrast(a: string, b: string): number {
@@ -85,4 +101,30 @@ export function readableText(preferred: string, background: string): string {
   return contrast('#000000', background) >= contrast('#ffffff', background)
     ? '#000000'
     : '#ffffff'
+}
+
+/** Foreground for opaque sRGB gradients, including an interior darker than both ends.
+ * A neutral overlay is needed only when no foreground works across the gradient. */
+export function readableGradient(preferred: string, start: string, end: string): { text: string; overlay: string } {
+  const from = channels(start), to = channels(end)
+  const at = (position: number) => rgbLuminance(from.map((value, index) => value + (to[index]! - value) * position))
+  // sRGB luminance along a straight RGB interpolation is convex. Its maximum is
+  // at an endpoint; find its minimum rather than testing the endpoints alone.
+  let left = 0, right = 1
+  for (let index = 0; index < 40; index++) {
+    const a = left + (right - left) / 3, b = right - (right - left) / 3
+    if (at(a) < at(b)) right = b
+    else left = a
+  }
+  const low = Math.max(0, Math.min(at(0), at(1), at((left + right) / 2)) - 1e-7)
+  const high = Math.max(at(0), at(1))
+  for (const color of [preferred, '#ffffff', '#000000']) {
+    const value = luminance(color)
+    const minimumContrast = value >= high ? (value + .05) / (high + .05)
+      : value <= low ? (low + .05) / (value + .05) : 1
+    // A little headroom covers rounding when the browser renders gradient pixels.
+    if (minimumContrast >= 4.55) return { text: color, overlay: 'transparent' }
+  }
+  // Even white underneath this overlay becomes #666666 (white contrast > 5.7).
+  return { text: '#ffffff', overlay: 'rgba(0, 0, 0, 0.6)' }
 }

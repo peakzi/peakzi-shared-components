@@ -6,12 +6,12 @@ export interface BusinessSiteWhyChooseUsItem {
   title: string
   /** Optional plain-text paragraph below the topic heading. */
   description?: string
-  /** Decorative icon from the shared business-site icon set. */
+  /** Optional decorative icon replacing the number inside the circular badge. */
   iconName?: string
 }
 
 export interface BusinessSiteWhyChooseUsAppearance extends BusinessSiteServicesAppearance {
-  /** Optional topic/list surface. Defaults to the section background. */
+  /** Opaque badge surface used to derive the badge tint; defaults to the section background. */
   cardBackgroundColor?: string
 }
 
@@ -24,7 +24,7 @@ export interface BusinessSiteWhyChooseUsProps {
   headingLevel?: BusinessSiteHeadingLevel | undefined
   /** Topic headings. Default h3, independent of the section heading. */
   itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
-  /** Comfortable: responsive cards. Compact: a single-column list. */
+  /** Comfortable: gradient cards overlapping a soft header. Compact: gradient section, columns on desktop and numbered rows on mobile. */
   appearance?: BusinessSiteWhyChooseUsAppearance
   sectionId?: string
   className?: string
