@@ -21,7 +21,7 @@ export function ServicePriceTable({ rows, columns, title }: {
                 <th scope="row">
                   {href
                     ? <a className="pz-business-services__service-link" href={href}><ServiceName service={service} /></a>
-                    : <span className="pz-business-services__service-name"><ServiceName service={service} /></span>}
+                    : <div className="pz-business-services__service-name"><ServiceName service={service} /></div>}
                 </th>
                 {columns.map((column) => {
                   const values = prices.get(column.id)

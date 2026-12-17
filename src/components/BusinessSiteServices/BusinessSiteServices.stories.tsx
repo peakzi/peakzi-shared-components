@@ -1,4 +1,5 @@
 import { headingControl } from '../../test/heading-controls'
+import { serviceDescriptionStoryGroups, serviceStorySummary } from '../../test/serviceDescriptionStories'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteServices } from './BusinessSiteServices'
 import type { BusinessSiteServiceGroup, BusinessSiteServiceItem, BusinessSiteServicesAppearance, BusinessSiteServicesProps } from './helpers/types'
@@ -8,7 +9,7 @@ interface StoryArgs extends Omit<BusinessSiteServicesProps, 'appearance'>, Appea
 type DemoPrices = readonly [string | null, string | null, string | null]
 const actionLabels = ['Repair', 'Replace/Install', 'Maintain'] as const
 function demoService(id: string, title: string, prices?: DemoPrices): BusinessSiteServiceItem {
-  return { id, title, href: `/services/${id}`, tiers: prices?.flatMap((value, index) => value ? [{ label: actionLabels[index]!, value }] : []) ?? [] }
+  return { id, title, summary: serviceStorySummary(title), href: `/services/${id}`, tiers: prices?.flatMap((value, index) => value ? [{ label: actionLabels[index]!, value }] : []) ?? [] }
 }
 
 const groups: BusinessSiteServiceGroup[] = [
@@ -83,6 +84,18 @@ export const SingleTrade: Story = { args: { groups: [groups[0]!] } }
 export const AlternatePalette: Story = { args: { backgroundColor: '#fff8ee', gradientStartColor: '#17392f', gradientEndColor: '#416951' } }
 export const Dark: Story = { args: { backgroundColor: '#12171c' } }
 export const NoMotion: Story = { args: { motion: 'none' } }
+
+const descriptions = serviceDescriptionStoryGroups
+export const WithDescriptions: Story = { args: { groups: descriptions } }
+export const CompactWithDescriptions: Story = { args: { groups: descriptions, density: 'compact' } }
+export const WithIcons: Story = { args: { groups: descriptions.map(group => ({ ...group, services: group.services.map(service => ({ ...service, iconName: 'wrench' })) })) } }
+export const WithoutDescriptions: Story = { args: { groups: unpriced.map(group => ({ ...group, services: group.services.map(service => ({ ...service, summary: '' })) })) } }
+export const PricesWithDescriptions: Story = { args: { groups: [{ ...descriptions[0]!, services: descriptions[0]!.services.map((service, index) => ({
+  ...service, tiers: index === 0 ? [{ label: 'Repair', value: '$100–$250' }] : [],
+})) }] } }
+export const LongDescriptions: Story = { args: { groups: [{ ...descriptions[0]!, services: descriptions[0]!.services.map(service => ({
+  ...service, summary: 'The full description is visible and wraps within the existing service layout. '.repeat(6),
+})) }] } }
 export const Empty: Story = { args: { groups: [] } }
 export const WithSectionHeading: Story = { args: { title: 'Our services', viewAll: { label: 'View all services', href: '/services' } } }
 export const Mobile: Story = { decorators: [(Story) => <div style={{ maxWidth: 390 }}><Story /></div>], args: { groups: [groups[0]!] } }

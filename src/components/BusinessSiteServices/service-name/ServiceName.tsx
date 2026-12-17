@@ -18,7 +18,7 @@ export function ServiceName({ service, headingLevel = 'span' }: {
       {service.iconName && <span className="pz-business-services__item-icon" aria-hidden="true">{businessSiteIcon(service.iconName)}</span>}
       <div className="pz-business-services__card-copy">
         <BusinessSiteHeading level={headingLevel} fallback="h3" allowSpan className="pz-business-services__card-title">{service.title.trim()}</BusinessSiteHeading>
-        {service.summary?.trim() && <span className="pz-business-services__summary">{service.summary.trim()}</span>}
+        {service.summary?.trim() && <p className="pz-business-services__summary">{service.summary.trim()}</p>}
       </div>
     </>
   )

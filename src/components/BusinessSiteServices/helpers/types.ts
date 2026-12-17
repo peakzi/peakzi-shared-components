@@ -17,6 +17,7 @@ export interface BusinessSiteServiceItem {
   id: string
   title: string
   href?: string
+  /** Optional plain-text description, rendered as a paragraph below the service name. */
   summary?: string
   iconName?: string
   image?: BusinessSiteServiceImage

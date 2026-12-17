@@ -144,6 +144,12 @@ export type {
 } from './components/BusinessSiteHero'
 
 export { BusinessSiteServices } from './components/BusinessSiteServices'
+export { BusinessSiteWhyChooseUs } from './components/BusinessSiteWhyChooseUs'
+export type {
+  BusinessSiteWhyChooseUsAppearance,
+  BusinessSiteWhyChooseUsItem,
+  BusinessSiteWhyChooseUsProps,
+} from './components/BusinessSiteWhyChooseUs'
 export { BusinessSiteLocations } from './components/BusinessSiteLocations'
 export type {
   BusinessSiteLocation,
