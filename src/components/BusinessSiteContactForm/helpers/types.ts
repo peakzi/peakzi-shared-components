@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
 export interface BusinessSiteContactFormValues {
@@ -22,6 +23,7 @@ export interface BusinessSiteContactFormFieldOptions {
 export type BusinessSiteContactFormFields = Partial<Record<BusinessSiteContactFormField, BusinessSiteContactFormFieldOptions>>
 
 export interface BusinessSiteContactFormAttachments {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   /** Browser-only selection. Defaults to 5 images and 1 video; 0 disables that kind. */
   maxImages?: number
   maxVideos?: number
@@ -100,6 +102,7 @@ export interface BusinessSiteContactFormAppearance {
 }
 
 export interface BusinessSiteContactFormProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   /** Required. The consumer submits to its own backend; resolving without a result means success. */
   onSubmit: (values: Readonly<BusinessSiteContactFormValues>, context: BusinessSiteContactFormContext) =>
     void | BusinessSiteContactFormResult | Promise<void | BusinessSiteContactFormResult>

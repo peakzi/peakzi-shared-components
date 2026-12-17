@@ -144,6 +144,12 @@ export type {
 } from './components/BusinessSiteHero'
 
 export { BusinessSiteServices } from './components/BusinessSiteServices'
+export { BusinessSiteWhyChooseUs } from './components/BusinessSiteWhyChooseUs'
+export type {
+  BusinessSiteWhyChooseUsAppearance,
+  BusinessSiteWhyChooseUsItem,
+  BusinessSiteWhyChooseUsProps,
+} from './components/BusinessSiteWhyChooseUs'
 export { BusinessSiteLocations } from './components/BusinessSiteLocations'
 export type {
   BusinessSiteLocation,
@@ -400,6 +406,8 @@ export type { PeakziLogoProps, LogoVariant, LogoSize } from './components/Peakzi
 //   import { GeoMap, MapMarker } from '@peakzi/components/GeoMap'
 // Available subpaths: ColumnChart, TimeSeriesChart, PieChart, TreeMapChart,
 // GaugeChart, PyramidChart, RadialGauge, GeoMap.
+
+export type { BusinessSiteHeadingLevel, BusinessSiteHeadingTag } from './utils/headingLevel'
 
 export { BusinessSitePhotoCarousel } from './components/BusinessSitePhotoCarousel'
 export type { BusinessSitePhotoCarouselProps, BusinessSitePhotoCarouselImage } from './components/BusinessSitePhotoCarousel'

@@ -17,10 +17,10 @@ const groups: BusinessSiteServiceGroup[] = [
 
 describe('BusinessSiteServicesDirectory', () => {
   it('renders all service links, API titles and semantic headings before hydration', () => {
-    const html = renderToStaticMarkup(<BusinessSiteServicesDirectory groups={groups} title="Our services" headingLevel="h1" sectionId="directory" />)
-    expect(html).toContain('<h1 id="directory-heading">Our services</h1>')
-    expect(html).toContain('<h2 id="directory-trade-1-heading">Our Plumbing services in Roanoke</h2>')
-    expect(html).toContain('<h3>Water heater</h3>')
+    const html = renderToStaticMarkup(<BusinessSiteServicesDirectory groups={groups} title="Our services" headingLevel="h2" sectionId="directory" />)
+    expect(html).toContain('<h2 class="pz-services-directory__title" id="directory-heading">Our services</h2>')
+    expect(html).toContain('<h2 class="pz-services-directory__trade-title" id="directory-trade-1-heading">Our Plumbing services in Roanoke</h2>')
+    expect(html).toContain('<h3 class="pz-services-directory__item-title">Water heater</h3>')
     expect(html).toContain('href="/services/Plumbing/Water-Heater?domain=client.example"')
     expect(html).toContain('href="/services/HVAC/AC-Repair"')
     expect(html).toContain('4 services'); expect(html).not.toContain('$99'); expect(html).not.toContain('<table')
@@ -36,7 +36,7 @@ describe('BusinessSiteServicesDirectory', () => {
   })
   it.each(['comfortable', 'compact'] as const)('keeps the icon, full API title and count without repeated labels or ordinals in %s', (density) => {
     const title = 'Our Plumbing services in Denver-Aurora-Centennial'
-    render(<BusinessSiteServicesDirectory groups={[{ ...groups[0]!, title }]} headingLevel="h1" appearance={{ density }} />)
+    render(<BusinessSiteServicesDirectory groups={[{ ...groups[0]!, title }]} headingLevel="h2" appearance={{ density }} />)
     const trade = screen.getByRole('region', { name: title })
     expect(within(trade).getByRole('heading', { level: 2, name: title })).toBeInTheDocument()
     expect(within(trade).getByText('2')).toBeInTheDocument()
@@ -82,8 +82,8 @@ describe('BusinessSiteServicesDirectory', () => {
     const { rerender } = render(<BusinessSiteServicesDirectory groups={[{ id: 'empty', trade: 'Electrical', services: [] }, groups[0]!]} />)
     expect(screen.queryByText('Electrical')).not.toBeInTheDocument()
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
-    rerender(<BusinessSiteServicesDirectory groups={[]} headingLevel="h1" />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Our services' })).toBeInTheDocument()
+    rerender(<BusinessSiteServicesDirectory groups={[]} headingLevel="h2" />)
+    expect(screen.getByRole('heading', { level: 2, name: 'Our services' })).toBeInTheDocument()
     expect(screen.getByText('No services to display')).toBeInTheDocument()
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
   })
@@ -105,7 +105,7 @@ describe('BusinessSiteServicesDirectory', () => {
     const html = renderToStaticMarkup(<><h1>Page hero</h1><BusinessSiteServicesDirectory sectionId="catalog" title="Browse services" showHeading={false}
       groups={[{ id: 'plumbing', trade: 'Plumbing', services: [{ id: 'water', title: 'Water heater', href: '/services/Plumbing/Water-Heater' }] }]} /></>)
     expect(html.match(/<h1\b/g)).toHaveLength(1)
-    expect(html).toContain('<h2 id="catalog-trade-1-heading">Plumbing</h2>')
+    expect(html).toContain('<h2 class="pz-services-directory__trade-title" id="catalog-trade-1-heading">Plumbing</h2>')
     expect(html).toContain('aria-label="Browse services"')
     expect(html).toContain('type="search"')
     expect(html).not.toContain('id="catalog-heading"')

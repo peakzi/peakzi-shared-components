@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import { ArrowUpRight, Scissors } from 'lucide-react'
 import { safeHref } from '../../../utils/safeHref'
 import { offerExpiry } from '../helpers/expiry'
@@ -6,7 +8,7 @@ import { OfferCopy } from './OfferCopy'
 import { offerPreview } from './offer-preview'
 import { BusinessSiteOfferDetails } from '../details/BusinessSiteOfferDetails'
 
-export function Offer({ item, preview = false, detailsHref }: { item: BusinessSiteOffer; preview?: boolean; detailsHref?: string | undefined }) {
+export function Offer({ detailsHeadingLevel, headingLevel, item, preview = false, detailsHref }: { detailsHeadingLevel?: BusinessSiteHeadingLevel | undefined; headingLevel?: BusinessSiteHeadingLevel | undefined; item: BusinessSiteOffer; preview?: boolean; detailsHref?: string | undefined }) {
   const expiry = offerExpiry(item.expiresOn)
   const href = item.action?.label.trim() ? safeHref(item.action.href) : null
   const newTab = item.action?.newTab === true && !!href && /^https?:\/\//i.test(href)
@@ -25,14 +27,14 @@ export function Offer({ item, preview = false, detailsHref }: { item: BusinessSi
         {item.badge?.trim() && <span className={badgeClassName}>{item.badge}</span>}
         <Scissors className="pz-business-offers__ticket-icon" size={18} aria-hidden="true" />
         <div className="pz-business-offers__copy">
-          <h3>{item.title}</h3>
+          <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-offers__item-title">{item.title}</BusinessSiteHeading>
           <OfferCopy item={item} description={preview ? excerpt.description : item.description} includeFeatures={!preview} />
         </div>
       </div>
       {(expiry || action || showDetails) && <div className="pz-business-offers__footer">
         {expiryCopy}
         {(showDetails || action) && <div className="pz-business-offers__footer-actions">
-          {showDetails && <BusinessSiteOfferDetails title={item.title} href={detailsHref}>
+          {showDetails && <BusinessSiteOfferDetails headingLevel={detailsHeadingLevel} title={item.title} href={detailsHref}>
             {item.badge?.trim() && <span className={badgeClassName}>{item.badge}</span>}
             <OfferCopy item={item} />{expiryCopy}{action}
           </BusinessSiteOfferDetails>}

@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteCta } from './BusinessSiteCta'
 
@@ -10,6 +11,7 @@ const meta = {
     docs: { description: { component: 'Server-safe CTA with Direct line, Invitation and Service desk layouts. Mix layouts by placement while preserving a single business palette, typography and radius. Applications supply copy, destinations and placement; shared owns presentation, safe links, focus, responsive stacking, density and motion hooks. No fetches, timers or business-specific logic.' } },
   },
   argTypes: {
+    headingLevel: headingControl,
     title: { control: 'text' }, description: { control: 'text' }, actions: { control: 'object' },
     appearance: { control: 'object' }, placement: { control: 'text' },
     variant: { control: 'select', options: ['direct-line', 'invitation', 'service-desk'] },

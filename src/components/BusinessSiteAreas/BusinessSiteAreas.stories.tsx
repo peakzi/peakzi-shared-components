@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteAreas } from './BusinessSiteAreas'
 import type { BusinessSiteAreasAppearance, BusinessSiteAreasProps } from './BusinessSiteAreas'
@@ -45,6 +46,7 @@ const meta = {
       appearance={{ font, headingFont, backgroundColor, gradientEndColor, gradientAngle, textColor, accentColor, buttonRadius, density, motion }} />
   ),
   argTypes: {
+    headingLevel: headingControl,
     areas: { control: 'object' },
     showMap: { control: 'boolean' },
     font: { control: 'text' },

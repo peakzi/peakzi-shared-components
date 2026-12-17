@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import { useId, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Minus, Plus, Star } from 'lucide-react'
@@ -16,8 +17,6 @@ export function BusinessSiteValueShowcase(props: BusinessSiteValueShowcaseProps)
   const { appearance = {}, sectionId, className } = props
   const data = validShowcase(props)
   if (!data.title || (!data.items.length && !data.highlights.length)) return null
-  const Heading = data.level === 3 ? 'h3' : 'h2'
-  const ItemHeading = data.level === 3 ? 'h4' : 'h3'
   // Every card stays in the page. In narrow containers the ones past `mobileVisibleItems` are hidden by CSS until "View all".
   const hidden = Math.max(0, data.items.length - data.mobileVisibleItems)
 
@@ -34,7 +33,7 @@ export function BusinessSiteValueShowcase(props: BusinessSiteValueShowcaseProps)
         <div className="pz-business-value-showcase__header" data-seal={data.seal ? 'true' : 'false'}>
           <div className="pz-business-value-showcase__intro">
             {data.eyebrow && <p className="pz-business-value-showcase__eyebrow">{data.eyebrow}</p>}
-            <Heading id={headingId} className="pz-business-value-showcase__title">{data.title}</Heading>
+            <BusinessSiteHeading level={props.headingLevel} fallback="h3" id={headingId} className="pz-business-value-showcase__title">{data.title}</BusinessSiteHeading>
             {data.lead && <p className="pz-business-value-showcase__lead">{data.lead}</p>}
           </div>
           {data.seal && <p
@@ -72,7 +71,7 @@ export function BusinessSiteValueShowcase(props: BusinessSiteValueShowcaseProps)
               {item.iconName && <span className="pz-business-value-showcase__medallion" aria-hidden="true">{businessSiteIcon(item.iconName)}</span>}
               <div className="pz-business-value-showcase__card-body">
                 <div className="pz-business-value-showcase__card-head">
-                  <ItemHeading className="pz-business-value-showcase__card-title">{item.name}</ItemHeading>
+                  <BusinessSiteHeading level={props.itemHeadingLevel} fallback="h3" className="pz-business-value-showcase__card-title">{item.name}</BusinessSiteHeading>
                   {item.label && <span className="pz-business-value-showcase__label">{item.label}</span>}
                 </div>
                 {item.standing && <p className="pz-business-value-showcase__standing">{item.standing}</p>}

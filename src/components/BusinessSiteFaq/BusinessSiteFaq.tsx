@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import { BusinessSiteActionLabel, businessSiteActionAriaLabel } from '../../internal/BusinessSiteActionLabel'
 import { useId } from 'react'
 import { Minus, Plus } from 'lucide-react'
@@ -7,7 +8,7 @@ import { faqStyle } from './helpers/appearance'
 import { FaqAccordion } from './accordion/FaqAccordion'
 import type { BusinessSiteFaqProps } from './helpers/types'
 
-export function BusinessSiteFaq({
+export function BusinessSiteFaq({ headingLevel, itemHeadingLevel,
   items,
   title = 'Frequently asked questions',
   eyebrow = 'FAQs',
@@ -38,11 +39,11 @@ export function BusinessSiteFaq({
     <details className="pz-business-faq__item" key={item.id} name={`${instanceId}-questions`}
       open={defaultOpenFirst && index === 0}>
       <summary>
-        <span>{item.question}</span>
+        <BusinessSiteHeading level={itemHeadingLevel} fallback="h6" className="pz-business-faq__question"><span>{item.question}</span>
         <span className="pz-business-faq__icon" aria-hidden="true">
           <Plus className="pz-business-faq__expand" size={20} />
           <Minus className="pz-business-faq__collapse" size={20} />
-        </span>
+        </span></BusinessSiteHeading>
       </summary>
       <div className="pz-business-faq__answer">
         {typeof item.answer === 'string' ? <p>{item.answer}</p> : item.answer}
@@ -63,11 +64,11 @@ export function BusinessSiteFaq({
       <div className="pz-business-faq__inner">
         <div className="pz-business-faq__aside">
           {eyebrow.trim() && <p className="pz-business-faq__eyebrow">{eyebrow}</p>}
-          <h2 id={headingId}>{title.trim() || 'Frequently asked questions'}</h2>
+          <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-faq__title" id={headingId}>{title.trim() || 'Frequently asked questions'}</BusinessSiteHeading>
           {intro?.trim() && <p className="pz-business-faq__intro">{intro}</p>}
           {contactTitle && (
             <div className="pz-business-faq__contact">
-              <h3>{contactTitle}</h3>
+              <BusinessSiteHeading level={contact?.headingLevel} fallback="h6" className="pz-business-faq__contact-title">{contactTitle}</BusinessSiteHeading>
               {contact?.description?.trim() && <p>{contact.description}</p>}
               {actions.length > 0 && (
                 <div className="pz-business-faq__actions">

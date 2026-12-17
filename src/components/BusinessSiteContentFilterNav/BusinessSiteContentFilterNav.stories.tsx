@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteContentFilterNav } from './BusinessSiteContentFilterNav'
 import type {
@@ -38,6 +39,7 @@ const meta = {
     />
   ),
   argTypes: {
+    headingLevel: headingControl,
     trades: { control: 'object' },
     activeTrade: { control: 'select', options: trades.map((trade) => trade.key) },
     activeService: { control: 'text' },

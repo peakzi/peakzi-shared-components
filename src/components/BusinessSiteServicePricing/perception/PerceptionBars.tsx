@@ -1,7 +1,10 @@
+import { BusinessSiteHeading } from '../../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import { percent } from '../helpers/format'
 import type { BusinessSiteServicePricingSentiment } from '../helpers/types'
 
 interface PerceptionBarsProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   shortName: string
   sentiments: readonly BusinessSiteServicePricingSentiment[]
   title: string
@@ -13,11 +16,11 @@ const ROWS = [
   { key: 'marketPercentage', muted: true },
 ] as const
 
-export function PerceptionBars({ shortName, sentiments, title, caption }: PerceptionBarsProps) {
+export function PerceptionBars({ headingLevel, shortName, sentiments, title, caption }: PerceptionBarsProps) {
   return (
     <figure className="pz-service-pricing__perception">
       <figcaption className="pz-service-pricing__perception-head">
-        <h3 className="pz-service-pricing__perception-title">{title}</h3>
+        <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-service-pricing__perception-title">{title}</BusinessSiteHeading>
         <span className="pz-service-pricing__perception-caption">{caption}</span>
       </figcaption>
       {ROWS.map((row) => {

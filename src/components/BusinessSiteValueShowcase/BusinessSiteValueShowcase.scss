@@ -19,7 +19,7 @@
 }
 
 // Base element typography must not replace this website's theme.
-.pz-business-value-showcase :is(p, ul, h2, h3, h4) { margin: 0; }
+.pz-business-value-showcase :is(p, ul, .pz-business-value-showcase__title, .pz-business-value-showcase__card-title) { margin: 0; }
 .pz-business-value-showcase :is(p, ul) { font-family: var(--pz-business-value-showcase-font); }
 .pz-business-value-showcase ul { padding: 0; list-style: none; }
 
@@ -38,7 +38,7 @@
   @include label.eyebrow(var(--pz-business-value-showcase-font), var(--pz-business-value-showcase-text));
 }
 
-// Title matches the page's other section headings (h2 at the same size as "Our Plumbing services in Roanoke").
+// Keep section-title typography independent of the chosen heading element.
 .pz-business-value-showcase .pz-business-value-showcase__title {
   color: var(--pz-business-value-showcase-text);
   font-family: var(--pz-business-value-showcase-heading-font);

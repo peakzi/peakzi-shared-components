@@ -92,7 +92,7 @@ describe('BusinessSiteAreas', () => {
       { id: 'plano', label: 'Plano, TX', href: '/cities/plano-tx' },
     ]} />)
 
-    expect(html).toContain('<h2>Areas we serve</h2>')
+    expect(html).toContain('<h3 class="pz-business-areas__title">Areas we serve</h3>')
     expect(html).toContain('<strong>2</strong>')
     expect(html).toContain('<span>cities</span>')
     expect(html).toContain('href="/cities/allen-tx"')
@@ -112,7 +112,7 @@ describe('BusinessSiteAreas', () => {
 
   it('themes the directory heading separately from the light city panel', () => {
     const html = renderToStaticMarkup(<BusinessSiteAreas
-      variant="directory" headingLevel="h1" areas={[{ id: 'allen', label: 'Allen, TX' }]}
+      variant="directory" headingLevel="h4" areas={[{ id: 'allen', label: 'Allen, TX' }]}
       appearance={{ backgroundColor: '#ffffff', textColor: '#12171c', headingBackgroundColor: '#001122',
         headingGradientEndColor: '#234567', headingTextColor: '#ffffff', gradientAngle: 150 }}
     />)
@@ -121,7 +121,7 @@ describe('BusinessSiteAreas', () => {
     expect(html).toContain('--pz-business-areas-heading-background:#001122')
     expect(html).toContain('--pz-business-areas-heading-fill:linear-gradient(150deg, #001122, #234567)')
     expect(html).toContain('--pz-business-areas-heading-text:#ffffff')
-    expect(html).toContain('<h1>Areas we serve</h1>')
+    expect(html).toContain('<h4 class="pz-business-areas__title">Areas we serve</h4>')
     expect(html).toContain('Allen, TX')
   })
 
@@ -182,7 +182,7 @@ describe('BusinessSiteAreas', () => {
       appearance={{ backgroundColor: '#101820', textColor: '#ffffff', accentColor: '#8cc4ff', density: 'compact' }}
     />)
 
-    expect(html).toContain('<h2>Our service area</h2>')
+    expect(html).toContain('<h3 class="pz-business-areas__title">Our service area</h3>')
     expect(html).toContain('<strong>1</strong>')
     expect(html).toContain('<span>city</span>')
     expect(html).toContain('data-density="compact"')

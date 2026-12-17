@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
 export interface BusinessSiteContentFilterNavTrade {
@@ -22,6 +23,7 @@ export interface BusinessSiteContentFilterNavAppearance {
 }
 
 export interface BusinessSiteContentFilterNavProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   /** Trade groups in display order, each with its own service list. */
   trades: readonly BusinessSiteContentFilterNavTrade[]
   /** Key of the currently active trade. Falls back to the first trade if it doesn't match. */

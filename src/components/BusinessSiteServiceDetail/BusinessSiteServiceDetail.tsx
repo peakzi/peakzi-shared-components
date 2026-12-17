@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
 import { BusinessSiteActionLabel, businessSiteActionAriaLabel } from '../../internal/BusinessSiteActionLabel'
 import type { ReactNode } from 'react'
 import { ArrowDown, Check } from 'lucide-react'
@@ -20,6 +22,8 @@ export interface BusinessSiteServiceDetailSectionLink {
 }
 
 export interface BusinessSiteServiceDetailProps {
+  reasonsHeadingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   /** Use once per page; renders its single H1. */
   headline: string
   description?: string
@@ -41,7 +45,7 @@ export interface BusinessSiteServiceDetailProps {
 }
 
 /** Server-renderable service presentation. No data fetching, hooks or pricing. */
-export function BusinessSiteServiceDetail({ headline, description, trade, businessName, actions = [], reasons = [],
+export function BusinessSiteServiceDetail({ reasonsHeadingLevel, itemHeadingLevel, headline, description, trade, businessName, actions = [], reasons = [],
   reasonsTitle = 'Why choose us', sections = [], breadcrumb, hero, children, appearance = {}, sectionId = 'service-detail', className }: BusinessSiteServiceDetailProps) {
   const title = headline?.trim()
   if (!title) throw new Error('BusinessSiteServiceDetail requires a non-empty headline')
@@ -68,7 +72,7 @@ export function BusinessSiteServiceDetail({ headline, description, trade, busine
         {trade?.trim() && <p className="pz-service-detail__trade">
           {icon && <span className="pz-service-detail__trade-icon" aria-hidden="true">{icon}</span>}{trade}
         </p>}
-        <h1 id={`${id}-heading`}>{title}</h1>
+        <h1 className="pz-service-detail__title" id={`${id}-heading`}>{title}</h1>
         {businessName?.trim() && <p className="pz-service-detail__business">{businessName}</p>}
       </div>
       {hasCopy && <div className="pz-service-detail__copy">
@@ -96,10 +100,10 @@ export function BusinessSiteServiceDetail({ headline, description, trade, busine
       </li>)}</ul>
     </nav>}
     {proof.length > 0 && <section className="pz-service-detail__proof" id={whyId} aria-labelledby={`${whyId}-heading`}>
-      <h2 id={`${whyId}-heading`}>{reasonsTitle?.trim() || 'Why choose us'}</h2>
+      <BusinessSiteHeading level={reasonsHeadingLevel} fallback="h2" className="pz-service-detail__reasons-title" id={`${whyId}-heading`}>{reasonsTitle?.trim() || 'Why choose us'}</BusinessSiteHeading>
       <ul role="list">{proof.map((reason, index) => <li key={`${reason.label}-${index}`}>
         <span className="pz-service-detail__check" aria-hidden="true"><Check size={16} /></span>
-        <div><h3>{reason.label}</h3>{reason.proof?.trim() && <p>{reason.proof}</p>}</div>
+        <div><BusinessSiteHeading level={itemHeadingLevel} fallback="h3" className="pz-service-detail__topic-title">{reason.label}</BusinessSiteHeading>{reason.proof?.trim() && <p>{reason.proof}</p>}</div>
       </li>)}</ul>
     </section>}
     <div className="pz-service-detail__sections">{children}</div>

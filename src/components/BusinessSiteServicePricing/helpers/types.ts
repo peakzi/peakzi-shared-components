@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { BusinessSiteServicesAppearance } from '../../BusinessSiteServices/helpers/types'
 
 export interface BusinessSiteServicePricingFactor {
@@ -35,6 +36,10 @@ export interface BusinessSiteServicePricingFairValue {
 }
 
 export interface BusinessSiteServicePricingProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
+  perceptionHeadingLevel?: BusinessSiteHeadingLevel | undefined
+  nestedHeadingLevel?: BusinessSiteHeadingLevel | undefined
   isLoading?: boolean
   businessName: string
   /** Shorter name for the comparison-bar row label. Defaults to `businessName`. */

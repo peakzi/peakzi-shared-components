@@ -98,7 +98,7 @@ describe('BusinessSiteBlogs', () => {
   it('renders semantic server HTML with native links and no images or H1', () => {
     const html = renderToStaticMarkup(<BusinessSiteBlogs items={items} />)
     expect(html.match(/<article /g)).toHaveLength(2)
-    expect(html.match(/<h3>/g)).toHaveLength(2)
+    expect(html.match(/<h6 class="pz-business-blogs__item-title"/g)).toHaveLength(2)
     expect(html).toContain('Understand safe drain cleaning.')
     expect(html).toContain('<time dateTime="2026-10-05">Oct 5, 2026</time>')
     expect(html).toContain('href="/blogs/drain"')
@@ -111,7 +111,7 @@ describe('BusinessSiteBlogs', () => {
     const section = screen.getByRole('region', { name: 'Helpful resources' })
     expect(within(section).getAllByRole('link')).toHaveLength(2)
     expect(within(section).getByRole('link', { name: 'Kitchen drain cleaning' })).toHaveAttribute('href', '/blogs/drain')
-    expect(within(section).getAllByRole('heading', { level: 3 })).toHaveLength(2)
+    expect(within(section).getAllByRole('heading', { level: 6 })).toHaveLength(2)
   })
 
   it('omits empty sections and blank titles, and deduplicates IDs', () => {
@@ -167,9 +167,9 @@ describe('BusinessSiteBlogs', () => {
     const html = renderToStaticMarkup(<BusinessSiteBlogs items={items} title="Our guides" eyebrow="" sectionId="blogs" className="custom" />)
     expect(html).toContain('id="blogs"')
     expect(html).toContain('pz-business-blogs custom')
-    expect(html).toContain('>Our guides</h2>')
+    expect(html).toContain('>Our guides</h3>')
     expect(html).not.toContain('pz-business-blogs__eyebrow')
-    expect(renderToStaticMarkup(<BusinessSiteBlogs items={items} title=" " />)).toContain('>Helpful resources</h2>')
+    expect(renderToStaticMarkup(<BusinessSiteBlogs items={items} title=" " />)).toContain('>Helpful resources</h3>')
   })
 
   it('applies website appearance without hydration', () => {

@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../../internal/BusinessSiteHeading'
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { safeHref } from '../../../utils/safeHref'
 import { BlogMetadata } from '../metadata/BlogMetadata'
@@ -5,7 +7,7 @@ import { BlogCover } from '../cover/BlogCover'
 import { BlogCoverImage } from '../cover/BlogCoverImage'
 import type { BusinessSiteBlog, BusinessSiteBlogImage } from '../helpers/types'
 
-export function BlogCard({ item, featured = false, directory = false, fallbackImage }: { item: BusinessSiteBlog; featured?: boolean; directory?: boolean; fallbackImage?: BusinessSiteBlogImage | undefined }) {
+export function BlogCard({ headingLevel, item, featured = false, directory = false, fallbackImage }: { headingLevel?: BusinessSiteHeadingLevel | undefined; item: BusinessSiteBlog; featured?: boolean; directory?: boolean; fallbackImage?: BusinessSiteBlogImage | undefined }) {
   const href = safeHref(item.href)
   const newTab = item.newTab === true && !!href && /^https?:\/\//i.test(href)
   const ReadIcon = directory ? ArrowRight : ArrowUpRight
@@ -15,7 +17,7 @@ export function BlogCard({ item, featured = false, directory = false, fallbackIm
         featured && <BlogCover item={item} fallbackImage={fallbackImage} />}
       <div className="pz-business-blogs__content">
         <BlogMetadata item={item} />
-        <h3>{item.title}</h3>
+        <BusinessSiteHeading level={headingLevel} fallback="h6" className="pz-business-blogs__item-title">{item.title}</BusinessSiteHeading>
         {item.excerpt && <div className="pz-business-blogs__excerpt">{item.excerpt}</div>}
         {href && <span className="pz-business-blogs__read">{directory ? 'Read more' : 'Read the guide'}<ReadIcon size={18} aria-hidden="true" /></span>}
       </div>

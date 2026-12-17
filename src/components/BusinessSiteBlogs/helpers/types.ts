@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { ReactNode } from 'react'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
@@ -41,6 +42,8 @@ export interface BusinessSiteBlogsAppearance {
 }
 
 export interface BusinessSiteBlogsProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   items: readonly BusinessSiteBlog[]
   /** Featured preserves the homepage layout; grid gives every article an equal image card. */
   layout?: 'featured' | 'grid'

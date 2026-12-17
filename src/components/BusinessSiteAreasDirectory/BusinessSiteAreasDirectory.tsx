@@ -1,5 +1,7 @@
 'use client'
 
+import { type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
+
 import { useId, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Search } from 'lucide-react'
@@ -11,7 +13,7 @@ export interface BusinessSiteAreasDirectoryProps {
   areas: readonly BusinessSiteArea[]
   title?: string
   /** Use h2 when the consuming page supplies a separate hero heading. */
-  headingLevel?: 'h1' | 'h2'
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   /** Plain-text introduction beneath the heading; omitted without reserving space. */
   intro?: string
   appearance?: BusinessSiteAreasAppearance
@@ -21,7 +23,7 @@ export interface BusinessSiteAreasDirectoryProps {
 
 const normalize = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
-export function BusinessSiteAreasDirectory({ areas, title, intro, headingLevel = 'h1', appearance, renderMap }: BusinessSiteAreasDirectoryProps) {
+export function BusinessSiteAreasDirectory({ areas, title, intro, headingLevel = 'h3', appearance, renderMap }: BusinessSiteAreasDirectoryProps) {
   const [query, setQuery] = useState('')
   const searchId = useId()
   const ordered = useMemo(() => areas.filter((area) => area.label.trim() &&

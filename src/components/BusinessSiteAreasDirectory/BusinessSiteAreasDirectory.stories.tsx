@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteAreasDirectory } from './BusinessSiteAreasDirectory'
 import { BusinessSiteAreasMap } from '../BusinessSiteAreas/map/BusinessSiteAreasMap'
@@ -18,7 +19,8 @@ const meta = {
     appearance: { font: 'Nunito Sans', headingFont: 'Open Sans', backgroundColor: '#ffffff', textColor: '#000000', accentColor: '#2c95b5', headingBackgroundColor: '#000000', headingGradientEndColor: '#2c95b5', headingTextColor: '#ffffff', density: 'comfortable', buttonRadius: '8px', motion: 'subtle' },
     renderMap: (areas) => <BusinessSiteAreasMap areas={areas} markerStyle="pin" defaultZoom={10} clusterOnMobile />,
   },
-  argTypes: { renderMap: { control: false } },
+  argTypes: {
+    headingLevel: headingControl, renderMap: { control: false } },
 } satisfies Meta<typeof BusinessSiteAreasDirectory>
 
 export default meta

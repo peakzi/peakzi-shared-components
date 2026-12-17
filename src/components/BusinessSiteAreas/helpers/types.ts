@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import type { ReactNode } from 'react'
 import type { BusinessSiteMotion } from '../../../utils/siteAppearance'
 
@@ -45,7 +46,7 @@ export interface BusinessSiteAreasProps {
   className?: string
   /** Directory uses a side-by-side map and panel instead of the homepage overlay. */
   variant?: 'section' | 'directory'
-  headingLevel?: 'h1' | 'h2'
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   controls?: ReactNode
 }
 

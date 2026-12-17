@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteFaq } from './BusinessSiteFaq'
 import type { BusinessSiteFaqAppearance, BusinessSiteFaqProps } from './helpers/types'
@@ -17,6 +18,8 @@ const meta = {
     <BusinessSiteFaq {...props} appearance={{ font, headingFont, backgroundColor, gradientStartColor, gradientEndColor, contactButtonColor, contactSecondaryTextColor, buttonRadius, density, motion }} />
   ),
   argTypes: {
+    headingLevel: headingControl,
+    itemHeadingLevel: headingControl,
     items: { control: 'object' },
     contact: { control: 'object' },
     defaultOpenFirst: { control: 'boolean' },

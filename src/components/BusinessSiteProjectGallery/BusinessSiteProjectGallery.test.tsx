@@ -63,7 +63,7 @@ describe('BusinessSiteProjectGallery', () => {
     expect(html).not.toContain('<h1')
   })
 
-  it('labels the section by its h2 and exposes native photo links without JavaScript', () => {
+  it('labels the section by its h3 and exposes native photo links without JavaScript', () => {
     render(<BusinessSiteProjectGallery items={items} />)
     const section = screen.getByRole('region', { name: 'Recent work' })
     const link = within(section).getByRole('link', { name: /Before and after replacing copper pipes/ })
@@ -132,9 +132,9 @@ describe('BusinessSiteProjectGallery', () => {
     const html = renderToStaticMarkup(<BusinessSiteProjectGallery items={items} title="Our work" eyebrow="" sectionId="projects" className="custom-gallery" />)
     expect(html).toContain('id="projects"')
     expect(html).toContain('custom-gallery')
-    expect(html).toContain('>Our work</h2>')
+    expect(html).toContain('>Our work</h3>')
     expect(html).not.toContain('pz-business-gallery__eyebrow')
-    expect(renderToStaticMarkup(<BusinessSiteProjectGallery items={items} title=" " />)).toContain('>Recent work</h2>')
+    expect(renderToStaticMarkup(<BusinessSiteProjectGallery items={items} title=" " />)).toContain('>Recent work</h3>')
   })
 
   it('applies website colors, fonts, radius, density and motion without hydration', () => {

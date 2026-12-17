@@ -63,7 +63,7 @@ describe('BusinessSiteReviews', () => {
       summary={{ rating: 4.9, reviewCount: 1200, mentionCounts: { Service: 340 } }}
       viewAll={{ label: 'See all reviews', href: '/reviews' }} appearance={{ density: 'compact' }} />)
     expect(screen.getByRole('region', { name: 'Reviews from our neighbors' })).toHaveAttribute('data-compact-header', 'heading-only')
-    expect(screen.getByRole('heading', { level: 2, name: 'Reviews from our neighbors' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 3, name: 'Reviews from our neighbors' })).toBeVisible()
     expect(screen.getByText('Local feedback')).toBeVisible()
     expect(container.querySelector('.pz-business-reviews__aside')).toBeNull()
     expect(screen.queryByText('1,200 reviews')).toBeNull()
@@ -217,7 +217,7 @@ describe('BusinessSiteReviews', () => {
   it('puts the heading, totals, mentions and action in the summary panel', () => {
     const { container } = render(<BusinessSiteReviews items={[{ ...items[0]!, tags: ['Service'] }]} title="Recent customer reviews" summary={{ rating: 4.9, reviewCount: 1200 }} viewAll={{ label: 'See all reviews', href: '/reviews' }} />)
     const aside = container.querySelector('.pz-business-reviews__aside')!
-    expect(aside.querySelector('h2')?.textContent).toBe('Recent customer reviews')
+    expect(aside.querySelector('h3.pz-business-reviews__title')?.textContent).toBe('Recent customer reviews')
     expect(aside).toContainElement(screen.getByRole('img', { name: '4.9 out of 5 stars' }))
     expect(aside).toContainElement(screen.getByRole('list', { name: 'Customer mentions' }))
     expect(aside).toContainElement(screen.getByRole('link', { name: 'See all reviews' }))

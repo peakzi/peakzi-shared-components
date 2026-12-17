@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+import { headingTag, type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
 import { CalendarDays, Phone, Star } from 'lucide-react'
 import type { BusinessSiteMotion } from '../../utils/siteAppearance'
 import { safeHref } from '../../utils/safeHref'
@@ -64,7 +66,8 @@ export interface BusinessSiteLocationsProps {
   title?: string
   /** Optional paragraph below the section heading. */
   intro?: string
-  headingLevel?: 'h1' | 'h2'
+  headingLevel?: BusinessSiteHeadingLevel | undefined
+  itemHeadingLevel?: BusinessSiteHeadingLevel | undefined
   appearance?: BusinessSiteLocationsAppearance
   sectionId?: string
   className?: string
@@ -91,8 +94,7 @@ function LocationRating({ rating }: { rating: BusinessSiteLocationRating }) {
   )
 }
 
-function LocationCard({ location, headingLevel }: { location: BusinessSiteLocation; headingLevel: 'h2' | 'h3' }) {
-  const Heading = headingLevel
+function LocationCard({ location, headingLevel }: { location: BusinessSiteLocation; headingLevel: BusinessSiteHeadingLevel }) {
   const name = location.name.trim()
   const href = safeHref(location.href)
   const viewLabel = location.viewLabel?.trim() || `View ${name}`
@@ -109,7 +111,7 @@ function LocationCard({ location, headingLevel }: { location: BusinessSiteLocati
       <Card className="pz-business-locations__card">
         <CardBody className="pz-business-locations__body">
           <div className="pz-business-locations__details">
-            <Heading className="pz-business-locations__name">{name}</Heading>
+            <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-locations__name">{name}</BusinessSiteHeading>
             {location.rating && <LocationRating rating={location.rating} />}
             {phone && <p className="pz-business-locations__phone">{phone.display}</p>}
           </div>
@@ -158,11 +160,10 @@ function LocationCard({ location, headingLevel }: { location: BusinessSiteLocati
 /** Account-level location selection. All links render in initial HTML; data and
  * tenant routing remain the responsibility of the consuming application. */
 export function BusinessSiteLocations({ locations, title = 'Find your local team', intro,
-  headingLevel = 'h2', appearance = {}, sectionId, className }: BusinessSiteLocationsProps) {
+  headingLevel = 'h3', itemHeadingLevel, appearance = {}, sectionId, className }: BusinessSiteLocationsProps) {
   const visibleLocations = (locations ?? []).filter((location) => location?.name?.trim())
   if (visibleLocations.length === 0) return null
 
-  const Heading = headingLevel
   const sectionTitle = title.trim() || 'Find your local team'
   const columns = appearance.density === 'compact' ? Math.min(visibleLocations.length, 2)
     : visibleLocations.length <= 3 ? visibleLocations.length
@@ -176,12 +177,12 @@ export function BusinessSiteLocations({ locations, title = 'Find your local team
       style={locationsStyle(appearance)}>
       <div className="pz-business-locations__inner">
         <header className="pz-business-locations__intro">
-          <Heading className="pz-business-locations__title">{sectionTitle}</Heading>
+          <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-locations__title">{sectionTitle}</BusinessSiteHeading>
           {intro?.trim() && <p className="pz-business-locations__lede">{intro.trim()}</p>}
         </header>
         <ul className="pz-business-locations__grid" data-columns={columns}>
           {visibleLocations.map((location) => (
-            <LocationCard key={location.id} location={location} headingLevel={headingLevel === 'h1' ? 'h2' : 'h3'} />
+            <LocationCard key={location.id} location={location} headingLevel={headingTag(itemHeadingLevel, 'h3')} />
           ))}
         </ul>
       </div>

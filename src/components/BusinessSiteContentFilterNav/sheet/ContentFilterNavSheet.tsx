@@ -1,11 +1,16 @@
 'use client'
 
+import { BusinessSiteHeading } from '../../../internal/BusinessSiteHeading'
+
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
+
 import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { safeHref } from '../../../utils/safeHref'
 import type { BusinessSiteContentFilterNavTrade } from '../helpers/types'
 
 interface ContentFilterNavSheetProps {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   trades: readonly BusinessSiteContentFilterNavTrade[]
   currentTradeKey: string
   activeService: string | null
@@ -14,7 +19,7 @@ interface ContentFilterNavSheetProps {
   className?: string
 }
 
-export function ContentFilterNavSheet({
+export function ContentFilterNavSheet({ headingLevel,
   trades,
   currentTradeKey,
   activeService,
@@ -140,7 +145,7 @@ export function ContentFilterNavSheet({
       >
         <div className="pz-business-content-filter-nav__sheet-handle" />
         <div className="pz-business-content-filter-nav__sheet-head">
-          <h2 id={titleId} className="pz-business-content-filter-nav__sheet-title">{dialogTitle}</h2>
+          <BusinessSiteHeading level={headingLevel} fallback="h2" id={titleId} className="pz-business-content-filter-nav__sheet-title">{dialogTitle}</BusinessSiteHeading>
           <button
             type="button"
             className="pz-business-content-filter-nav__sheet-close"

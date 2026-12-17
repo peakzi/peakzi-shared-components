@@ -23,7 +23,7 @@ describe('BusinessSiteCta', () => {
     expect(html).toContain('--pz-business-cta-gradient-end:#405060')
     expect(html).toContain('href="tel:15550100142"')
     expect(html).toContain('href="https://example.com/book"')
-    expect(html).toContain('>Ready?</h2>')
+    expect(html).toContain('>Ready?</h6>')
     expect(html).toContain('<p>Ask our team.</p>')
     expect(html.match(/data-action-id=/g)).toHaveLength(2)
     expect(html).not.toContain('<button')
@@ -114,7 +114,7 @@ describe('BusinessSiteCta', () => {
   it('renders semantic server HTML with copy, anchors and no h1 or client script', () => {
     const html = renderToStaticMarkup(<BusinessSiteCta title="Ready to schedule?" description="Speak with our team." actions={actions} />)
     expect(html).toContain('class="pz-business-cta"')
-    expect(html).toContain('>Ready to schedule?</h2>')
+    expect(html).toContain('>Ready to schedule?</h6>')
     expect(html).toContain('<p>Speak with our team.</p>')
     expect(html).toContain('href="tel:15550100142"')
     expect(html).toContain('href="https://example.com/book"')
@@ -129,7 +129,7 @@ describe('BusinessSiteCta', () => {
   it('labels the section with its visible heading and supports keyboard-focusable links', () => {
     render(<BusinessSiteCta title="Ready to schedule?" actions={actions} />)
     const region = screen.getByRole('region', { name: 'Ready to schedule?' })
-    expect(region).toHaveAttribute('aria-labelledby', screen.getByRole('heading', { level: 2 }).id)
+    expect(region).toHaveAttribute('aria-labelledby', screen.getByRole('heading', { level: 6 }).id)
     screen.getByRole('link', { name: 'Call now' }).focus()
     expect(screen.getByRole('link', { name: 'Call now' })).toHaveFocus()
     expect(screen.getByRole('link', { name: 'Schedule service' })).toBeInTheDocument()
@@ -137,7 +137,7 @@ describe('BusinessSiteCta', () => {
 
   it('keeps heading IDs unique for repeated section instances', () => {
     render(<><BusinessSiteCta title="First" actions={actions} /><BusinessSiteCta title="Second" actions={actions} /></>)
-    const headings = screen.getAllByRole('heading', { level: 2 })
+    const headings = screen.getAllByRole('heading', { level: 6 })
     expect(headings[0]!.id).not.toBe(headings[1]!.id)
   })
 

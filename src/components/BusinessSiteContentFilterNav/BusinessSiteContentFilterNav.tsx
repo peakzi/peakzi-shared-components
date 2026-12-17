@@ -9,7 +9,7 @@ export type {
   BusinessSiteContentFilterNavTrade,
 } from './helpers/types'
 
-export function BusinessSiteContentFilterNav({
+export function BusinessSiteContentFilterNav({ headingLevel,
   trades,
   activeTrade,
   activeService = null,
@@ -74,7 +74,7 @@ export function BusinessSiteContentFilterNav({
           ))}
         </div>
       </div>
-      <ContentFilterNavSheet
+      <ContentFilterNavSheet headingLevel={headingLevel}
         className="pz-business-content-filter-nav__mobile"
         trades={visibleTrades}
         currentTradeKey={current.key}

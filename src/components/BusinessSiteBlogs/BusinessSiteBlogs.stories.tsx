@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteBlogs } from './BusinessSiteBlogs'
 import type { BusinessSiteBlogsAppearance, BusinessSiteBlogsProps } from './helpers/types'
@@ -18,6 +19,8 @@ const meta = {
     <BusinessSiteBlogs {...props} appearance={{ font, headingFont, backgroundColor, gradientStartColor, gradientEndColor, buttonRadius, density, motion }} />
   ),
   argTypes: {
+    headingLevel: headingControl,
+    itemHeadingLevel: headingControl,
     items: { control: 'object' },
     viewAll: { control: 'object' },
     fallbackImage: { control: 'object' },

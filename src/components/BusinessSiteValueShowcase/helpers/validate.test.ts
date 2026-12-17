@@ -48,8 +48,10 @@ describe('validShowcase', () => {
     expect(validShowcase({ title: 't', showMoreLabel: ' See all ', showLessLabel: ' ' })).toMatchObject({ showMoreLabel: 'See all', showLessLabel: 'Show fewer' })
   })
 
-  it('defaults heading level to 2 and accepts 3', () => {
-    expect(validShowcase({ title: 't' }).level).toBe(2)
+  it('defaults heading level to 3 and accepts explicit levels', () => {
+    expect(validShowcase({ title: 't' }).level).toBe(3)
+    expect(validShowcase({ title: 't', headingLevel: 'h6' }).level).toBe(6)
+    expect(validShowcase({ title: 't', headingLevel: 2 }).level).toBe(2)
     expect(validShowcase({ title: 't', headingLevel: 3 }).level).toBe(3)
   })
 })

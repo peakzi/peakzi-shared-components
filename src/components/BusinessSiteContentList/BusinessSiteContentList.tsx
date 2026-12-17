@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+import { headingTag, type BusinessSiteHeadingLevel } from '../../utils/headingLevel'
 import { ArrowRight } from 'lucide-react'
 import { safeHref } from '../../utils/safeHref'
 import { contentListStyle } from './helpers/appearance'
@@ -51,7 +53,8 @@ function ContentListMeta({ item }: { item: BusinessSiteContentListItem }) {
   )
 }
 
-function ContentListCard({ item, showImages, fallbackImage }: {
+function ContentListCard({ headingLevel, item, showImages, fallbackImage }: {
+  headingLevel?: BusinessSiteHeadingLevel | undefined
   item: BusinessSiteContentListItem
   showImages: boolean
   fallbackImage?: BusinessSiteContentListImage | undefined
@@ -66,7 +69,7 @@ function ContentListCard({ item, showImages, fallbackImage }: {
       {showImages && <ContentListMedia item={item} fallbackImage={fallbackImage} />}
       <div className="pz-business-content-list__content">
         <ContentListMeta item={item} />
-        <h3 className="pz-business-content-list__card-title">{item.title.trim()}</h3>
+        <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-content-list__card-title">{item.title.trim()}</BusinessSiteHeading>
         {hasExcerpt && <div className="pz-business-content-list__excerpt">{item.excerpt}</div>}
         <span className="pz-business-content-list__action">
           {actionLabel}
@@ -90,7 +93,7 @@ function ContentListCard({ item, showImages, fallbackImage }: {
     : <article className="pz-business-content-list__card">{content}</article>
 }
 
-export function BusinessSiteContentList({
+export function BusinessSiteContentList({ headingLevel, itemHeadingLevel, contentType,
   items,
   title = 'Latest resources',
   eyebrow = 'Resources',
@@ -105,6 +108,7 @@ export function BusinessSiteContentList({
   sectionId,
   className,
 }: BusinessSiteContentListProps) {
+  const resolvedItemLevel = headingTag(itemHeadingLevel, contentType === 'blogs' || contentType === 'faqs' ? 'h6' : 'h3')
   const visibleItems = (items ?? []).filter((item) => item?.title?.trim())
   const trimmedEmptyMessage = emptyMessage?.trim()
   if (!isLoading && visibleItems.length === 0 && !trimmedEmptyMessage) return null
@@ -126,7 +130,7 @@ export function BusinessSiteContentList({
       <div className="pz-business-content-list__inner">
         <div className="pz-business-content-list__intro">
           {eyebrow.trim() && <span className="pz-business-content-list__eyebrow">{eyebrow.trim()}</span>}
-          <h2 id={headingId} className="pz-business-content-list__title">{sectionTitle}</h2>
+          <BusinessSiteHeading level={headingLevel} fallback="h3" id={headingId} className="pz-business-content-list__title">{sectionTitle}</BusinessSiteHeading>
           {intro?.trim() && <p className="pz-business-content-list__lede">{intro.trim()}</p>}
         </div>
         {isLoading ? (
@@ -140,7 +144,7 @@ export function BusinessSiteContentList({
         ) : (
           <div className="pz-business-content-list__grid">
             {visibleItems.map((item) => (
-              <ContentListCard key={item.id} item={item} showImages={showImages} fallbackImage={fallbackImage} />
+              <ContentListCard headingLevel={resolvedItemLevel} key={item.id} item={item} showImages={showImages} fallbackImage={fallbackImage} />
             ))}
           </div>
         )}

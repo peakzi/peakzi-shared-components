@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteLocations } from './BusinessSiteLocations'
 import type { BusinessSiteLocation, BusinessSiteLocationsAppearance, BusinessSiteLocationsProps } from './BusinessSiteLocations'
@@ -39,10 +40,11 @@ const meta = {
       gradientStartColor, gradientEndColor, buttonRadius, density, motion, ...(buttonColor ? { buttonColor } : {}) }} />
   ),
   argTypes: {
+    headingLevel: headingControl,
+    itemHeadingLevel: headingControl,
     locations: { control: 'object' },
     title: { control: 'text' },
     intro: { control: 'text' },
-    headingLevel: { control: 'inline-radio', options: ['h1', 'h2'] },
     font: { control: 'text' },
     headingFont: { control: 'text' },
     backgroundColor: { control: 'color' },

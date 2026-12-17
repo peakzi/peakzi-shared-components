@@ -1,3 +1,4 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
 import { useId } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { safeHref } from '../../utils/safeHref'
@@ -7,7 +8,7 @@ import type { BusinessSiteProjectGalleryProps } from './helpers/types'
 import { GalleryImage } from './image/GalleryImage'
 import { BusinessSiteProjectGalleryPreview } from './preview/BusinessSiteProjectGalleryPreview'
 
-export function BusinessSiteProjectGallery({
+export function BusinessSiteProjectGallery({ headingLevel,
   items,
   title = 'Recent work',
   eyebrow = 'Project gallery',
@@ -40,7 +41,7 @@ export function BusinessSiteProjectGallery({
         <div className="pz-business-gallery__header">
           <div>
             {eyebrow.trim() && <p className="pz-business-gallery__eyebrow">{eyebrow}</p>}
-            <h2 id={headingId}>{title.trim() || 'Recent work'}</h2>
+            <BusinessSiteHeading level={headingLevel} fallback="h3" className="pz-business-gallery__title" id={headingId}>{title.trim() || 'Recent work'}</BusinessSiteHeading>
           </div>
           {href && (
             <a className="pz-business-gallery__view-all" href={href} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener noreferrer' : undefined}>

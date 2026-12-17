@@ -44,7 +44,7 @@ describe('BusinessSiteServices', () => {
     const html = renderToStaticMarkup(<BusinessSiteServices groups={[{ ...groups[0]!, title: '<script>Plumbing</script>' }]} />)
     expect(html).toContain('&lt;script&gt;Plumbing&lt;/script&gt;')
     expect(html).not.toContain('<script>')
-    expect(renderToStaticMarkup(<BusinessSiteServices groups={[{ ...groups[0]!, title: ' ' }]} />)).toContain('<h2>Plumbing</h2>')
+    expect(renderToStaticMarkup(<BusinessSiteServices groups={[{ ...groups[0]!, title: ' ' }]} />)).toContain('<h2 class="pz-business-services__trade-title">Plumbing</h2>')
   })
   it.each([undefined, 'none', 'subtle'] as const)('uses the site motion setting %s without hiding services', (motion) => {
     const html = renderToStaticMarkup(<BusinessSiteServices groups={groups} appearance={{ motion }} />)
@@ -55,8 +55,8 @@ describe('BusinessSiteServices', () => {
   it('renders trade, count, card headings, copy, and crawlable links in initial HTML', () => {
     const html = renderToStaticMarkup(<BusinessSiteServices groups={groups} title="Our services" viewAll={{ label: 'All services', href: '/services' }} />)
     expect(html).toContain('<h2 class="pz-business-services__title">Our services</h2>')
-    expect(html).toContain('<h3>Plumbing</h3>')
-    expect(html).toContain('<h4 class="pz-business-services__card-title">Drain cleaning</h4>')
+    expect(html).toContain('<h2 class="pz-business-services__trade-title">Plumbing</h2>')
+    expect(html).toContain('<h3 class="pz-business-services__card-title">Drain cleaning</h3>')
     expect(html).toContain('2 services')
     expect(html).toContain('Clear blocked drains.')
     expect(html).toContain('href="/services/drains"')
@@ -66,7 +66,7 @@ describe('BusinessSiteServices', () => {
 
   it('uses h2 trade and h3 service headings when no section title is supplied', () => {
     const html = renderToStaticMarkup(<BusinessSiteServices groups={groups} />)
-    expect(html).toContain('<h2>Plumbing</h2>')
+    expect(html).toContain('<h2 class="pz-business-services__trade-title">Plumbing</h2>')
     expect(html).toContain('<h3 class="pz-business-services__card-title">Drain cleaning</h3>')
   })
 
@@ -77,7 +77,7 @@ describe('BusinessSiteServices', () => {
       hideSingleGroupHeading
     />)
     expect(html).toContain('data-single-group-heading="hidden"')
-    expect(html).not.toContain('<h3>Plumbing</h3>')
+    expect(html).not.toContain('<h2 class="pz-business-services__trade-title">Plumbing</h2>')
     expect(html).toContain('<h3 class="pz-business-services__card-title">Drain cleaning</h3>')
 
     const multiTrade = renderToStaticMarkup(<BusinessSiteServices
@@ -85,8 +85,8 @@ describe('BusinessSiteServices', () => {
       title="Our services in Austin"
       hideSingleGroupHeading
     />)
-    expect(multiTrade).toContain('<h3>Plumbing</h3>')
-    expect(multiTrade).toContain('<h3>HVAC</h3>')
+    expect(multiTrade).toContain('<h2 class="pz-business-services__trade-title">Plumbing</h2>')
+    expect(multiTrade).toContain('<h2 class="pz-business-services__trade-title">HVAC</h2>')
   })
 
   it('uses the singular count for a single service', () => {

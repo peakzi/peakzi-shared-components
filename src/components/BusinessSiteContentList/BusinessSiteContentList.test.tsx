@@ -31,7 +31,7 @@ describe('BusinessSiteContentList', () => {
       <BusinessSiteContentList items={items} title="Plumbing tips" eyebrow="Guides" viewAll={{ label: 'View all guides', href: '/blogs' }} />
     )
     expect(html).toContain('Guides')
-    expect(html).toContain('<h2')
+    expect(html).toContain('<h3')
     expect(html).toContain('Plumbing tips')
     expect(html).toContain('How to fix a leaky faucet')
     expect(html).toContain('A step-by-step guide.')

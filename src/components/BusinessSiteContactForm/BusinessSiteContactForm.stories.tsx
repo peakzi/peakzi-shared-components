@@ -1,3 +1,4 @@
+import { headingControl } from '../../test/heading-controls'
 import { useState } from 'react'
 import type { Decorator, Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteContactForm } from './BusinessSiteContactForm'
@@ -50,7 +51,8 @@ const meta = {
     appearance: { font: 'IBM Plex Sans', headingFont: 'Archivo', backgroundColor: '#ffffff', textColor: '#12171c',
       accentColor: '#1d4f8c', buttonRadius: '8px', density: 'comfortable', motion: 'none' },
   },
-  argTypes: { onSubmit: { control: false }, phoneValidation: { control: false }, addressSearch: { control: false }, appearance: { control: 'object' } },
+  argTypes: {
+    headingLevel: headingControl, onSubmit: { control: false }, phoneValidation: { control: false }, addressSearch: { control: false }, appearance: { control: 'object' } },
 } satisfies Meta<typeof BusinessSiteContactForm>
 export default meta
 type Story = StoryObj<typeof meta>

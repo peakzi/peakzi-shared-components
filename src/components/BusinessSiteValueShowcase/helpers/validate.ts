@@ -1,3 +1,4 @@
+import { headingTag } from '../../../utils/headingLevel'
 import { showcaseIcon } from './icons'
 import type { BusinessSiteValueShowcaseProps } from './types'
 
@@ -54,7 +55,7 @@ export function validShowcase(props: BusinessSiteValueShowcaseProps) {
     mobileVisibleItems: Number.isFinite(props.mobileVisibleItems) ? Math.max(1, Math.floor(props.mobileVisibleItems!)) : 3,
     showMoreLabel: clean(props.showMoreLabel) || 'Show {count} more',
     showLessLabel: clean(props.showLessLabel) || 'Show fewer',
-    level: props.headingLevel === 3 ? 3 : 2,
+    level: Number(headingTag(props.headingLevel, 'h3').slice(1)),
   }
 }
 

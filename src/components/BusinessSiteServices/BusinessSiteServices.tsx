@@ -1,3 +1,5 @@
+import { BusinessSiteHeading } from '../../internal/BusinessSiteHeading'
+import { headingTag } from '../../utils/headingLevel'
 import { ArrowRight } from 'lucide-react'
 import { safeHref } from '../../utils/safeHref'
 import { servicesStyle } from './helpers/appearance'
@@ -12,7 +14,7 @@ export type {
   BusinessSiteServicesAppearance, BusinessSiteServicesLink, BusinessSiteServicesProps, BusinessSiteServiceTier,
 } from './helpers/types'
 
-export function BusinessSiteServices({
+export function BusinessSiteServices({ headingLevel, tradeHeadingLevel, itemHeadingLevel,
   groups, title, eyebrow, intro, hideSingleGroupHeading = false, viewAll,
   appearance = {}, sectionId, className,
 }: BusinessSiteServicesProps) {
@@ -26,7 +28,6 @@ export function BusinessSiteServices({
   const sectionEyebrow = eyebrow?.trim() ?? (visibleGroups.some((group) => group.pricing.hasPrices) ? 'Services and prices' : 'Services')
   const viewAllHref = safeHref(viewAll?.href)
   const hideGroupHeading = hideSingleGroupHeading && Boolean(sectionTitle) && visibleGroups.length === 1
-  const TradeHeading = sectionTitle ? 'h3' : 'h2'
 
   return (
     <section
@@ -42,7 +43,7 @@ export function BusinessSiteServices({
         {(sectionTitle || sectionEyebrow || intro?.trim()) && (
           <div className="pz-business-services__intro">
             {sectionEyebrow && <span className="pz-business-services__eyebrow">{sectionEyebrow}</span>}
-            {sectionTitle && <h2 className="pz-business-services__title">{sectionTitle}</h2>}
+            {sectionTitle && <BusinessSiteHeading level={headingLevel} fallback="h2" className="pz-business-services__title">{sectionTitle}</BusinessSiteHeading>}
             {intro?.trim() && <p>{intro.trim()}</p>}
           </div>
         )}
@@ -56,13 +57,13 @@ export function BusinessSiteServices({
               {!hideGroupHeading && (
                 <div className="pz-business-services__group-head">
                   {icon && <span className="pz-business-services__icon" aria-hidden="true">{icon}</span>}
-                  <TradeHeading>{groupTitle}</TradeHeading>
+                  <BusinessSiteHeading level={tradeHeadingLevel} fallback="h2" className="pz-business-services__trade-title">{groupTitle}</BusinessSiteHeading>
                   <span className="pz-business-services__count">{count} {count === 1 ? 'service' : 'services'}</span>
                 </div>
               )}
               {group.pricing.hasPrices
                 ? <ServicePriceTable rows={group.pricing.rows} columns={group.pricing.columns} title={groupTitle} />
-                : <ServiceGrid services={group.services} headingLevel={sectionTitle && !hideGroupHeading ? 'h4' : 'h3'} />}
+                : <ServiceGrid services={group.services} headingLevel={headingTag(itemHeadingLevel, 'h3')} />}
             </div>
           )
         })}

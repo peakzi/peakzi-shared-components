@@ -21,6 +21,7 @@ const componentEntries = [
   'BusinessSitePolicy',
   'BusinessSiteAbout',
   'BusinessSiteServices',
+  'BusinessSiteWhyChooseUs',
   'BusinessSiteLocations',
   'BusinessSiteServicesDirectory',
   'BusinessSiteServiceDetail',

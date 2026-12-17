@@ -1,7 +1,13 @@
+import { headingControl } from '../../test/heading-controls'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BusinessSiteServiceDetail } from './BusinessSiteServiceDetail'
 
 const meta = {
+  argTypes: {
+
+    itemHeadingLevel: headingControl,
+    reasonsHeadingLevel: headingControl,
+  },
   title: 'Components/Business Site/Service Detail', component: BusinessSiteServiceDetail, tags: ['autodocs'],
   parameters: { layout: 'fullscreen', docs: { description: { component: 'Server-renderable service-detail presentation: light editorial introduction, real contact actions, section anchors and a compact API-proof grid. Compose the existing section components as children. No API requests, pricing, fake ratings or fabricated business claims.' } } },
   args: { headline: 'Water heater service in Greater Roanoke', trade: 'Plumbing', businessName: 'Example Home Services',

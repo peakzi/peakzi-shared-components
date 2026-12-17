@@ -26,7 +26,7 @@
 }
 
 .pz-business-cta__copy { min-width: 0; padding: var(--space-8); }
-.pz-business-cta .pz-business-cta__copy h2 {
+.pz-business-cta .pz-business-cta__copy .pz-business-cta__title {
   margin: 0;
   color: inherit;
   font-family: var(--pz-business-cta-heading-font, var(--font-display));
@@ -141,7 +141,7 @@
     background: linear-gradient(135deg, var(--cta-background), var(--cta-end));
   }
   .pz-business-cta__copy { padding: 0; max-width: 64ch; text-align: start; }
-  .pz-business-cta__copy h2 { font-size: clamp(calc(var(--text-base) * 1.2), 1.8vw, calc(var(--text-base) * 1.5)); }
+  .pz-business-cta__copy .pz-business-cta__title { font-size: clamp(calc(var(--text-base) * 1.2), 1.8vw, calc(var(--text-base) * 1.5)); }
   .pz-business-cta__copy p { font-size: var(--text-sm); }
   .pz-business-cta__actions { justify-content: center; }
 }
@@ -157,12 +157,12 @@
 
 .pz-business-cta[data-density='compact'] { padding-block: var(--space-3) var(--space-6); }
 .pz-business-cta[data-density='compact'] .pz-business-cta__copy { padding: var(--space-5); }
-.pz-business-cta[data-density='compact'] .pz-business-cta__copy h2 { font-size: clamp(calc(var(--text-base) * 1.2), 1.8vw, calc(var(--text-base) * 1.6)); }
+.pz-business-cta[data-density='compact'] .pz-business-cta__copy .pz-business-cta__title { font-size: clamp(calc(var(--text-base) * 1.2), 1.8vw, calc(var(--text-base) * 1.6)); }
 .pz-business-cta[data-density='compact'][data-cta-variant='service-desk'] .pz-business-cta__actions { padding: var(--space-4); gap: var(--space-2); }
 .pz-business-cta[data-density='compact'][data-cta-variant='direct-line'] { padding-block: 0 var(--space-4); }
 .pz-business-cta[data-density='compact'][data-cta-variant='direct-line'] .pz-business-cta__panel { padding: var(--space-4); }
 .pz-business-cta[data-density='compact'][data-cta-variant='direct-line'] .pz-business-cta__copy { padding: 0; }
-.pz-business-cta[data-density='compact'][data-cta-variant='direct-line'] .pz-business-cta__copy h2 { font-size: clamp(var(--text-md), 1.6vw, calc(var(--text-base) * 1.35)); }
+.pz-business-cta[data-density='compact'][data-cta-variant='direct-line'] .pz-business-cta__copy .pz-business-cta__title { font-size: clamp(var(--text-md), 1.6vw, calc(var(--text-base) * 1.35)); }
 .pz-business-cta[data-density='compact'][data-cta-variant='invitation'] .pz-business-cta__panel { padding: var(--space-6); gap: var(--space-5); }
 .pz-business-cta[data-density='compact'][data-cta-variant='invitation'] .pz-business-cta__copy { padding: 0; }
 

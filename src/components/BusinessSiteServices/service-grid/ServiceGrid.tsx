@@ -1,3 +1,4 @@
+import { type BusinessSiteHeadingLevel } from '../../../utils/headingLevel'
 import { ChevronRight } from 'lucide-react'
 import { safeHref } from '../../../utils/safeHref'
 import type { BusinessSiteServiceItem } from '../helpers/types'
@@ -5,7 +6,7 @@ import { ServiceName } from '../service-name/ServiceName'
 
 export function ServiceGrid({ services, headingLevel }: {
   services: readonly BusinessSiteServiceItem[]
-  headingLevel: 'h3' | 'h4'
+  headingLevel: BusinessSiteHeadingLevel
 }) {
   return (
     <ul className="pz-business-services__grid" role="list">
