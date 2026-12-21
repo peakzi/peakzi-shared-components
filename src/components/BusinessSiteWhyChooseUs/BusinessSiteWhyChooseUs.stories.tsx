@@ -8,7 +8,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
-    docs: { description: { component: 'G draft across all four supplied layouts. Comfortable has a soft, centered header and overlapping gradient cards on desktop and mobile. Compact uses a gradient section with three aligned columns on desktop and inline numbered rows on mobile. Tablet widths use two columns. Subgrid aligns badge, heading and answer rows on desktop. Theme colors and contrast protection apply to every surface; icons replace numbers when supplied. Heading semantics remain independent of typography. Examples use demonstration copy.' } },
+    docs: { description: { component: 'G draft across all four supplied layouts. Comfortable has a soft, centered header and overlapping gradient cards with left-aligned copy; each badge uses the theme radius and sits on the heading row, vertically centered. Compact uses a gradient section with three aligned columns on desktop and inline numbered rows on mobile. Tablet widths use two columns. Subgrid aligns badge, heading and answer rows on desktop. Theme colors and contrast protection apply to every surface; icons replace numbers when supplied. Heading semantics remain independent of typography. Examples use demonstration copy.' } },
   },
   argTypes: {
     headingLevel: headingControl,
@@ -37,10 +37,9 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-export const Comfortable: Story = {}
-export const Compact: Story = { args: { appearance: { ...meta.args.appearance, density: 'compact' } } }
+const compact = { appearance: { ...meta.args.appearance, density: 'compact' as const } }
 export const DesktopComfortable: Story = { decorators: [(Story) => <div style={{ maxWidth: '100%', overflowX: 'auto' }}><div style={{ width: 1200, margin: '0 auto' }}><Story /></div></div>] }
-export const DesktopCompact: Story = { ...DesktopComfortable, args: { ...Compact.args } }
+export const DesktopCompact: Story = { ...DesktopComfortable, args: compact }
 export const Minimal: Story = { args: { items: [{ id: 'local', title: 'Local expertise' }] } }
 export const WithIntroduction: Story = { args: { eyebrow: 'Why choose us', intro: 'Learn how our local team approaches drain cleaning, explains your options and helps you plan the right next step.' } }
 export const WithoutIntroduction: Story = { args: { intro: '' } }
@@ -62,4 +61,4 @@ export const Mobile: Story = {
   globals: { viewport: { value: 'mobile1', isRotated: false } },
 }
 export const MobileComfortable: Story = { ...Mobile }
-export const MobileCompact: Story = { ...Mobile, args: { ...Compact.args } }
+export const MobileCompact: Story = { ...Mobile, args: compact }

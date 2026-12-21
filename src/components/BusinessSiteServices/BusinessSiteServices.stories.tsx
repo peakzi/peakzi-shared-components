@@ -50,7 +50,7 @@ const unpriced = groups.map((group) => ({ ...group, services: group.services.map
 
 const meta = {
   title: 'Components/Business Site/Services', component: BusinessSiteServices, tags: ['autodocs'],
-  parameters: { layout: 'fullscreen', docs: { description: { component: 'One titled group per trade. A trade with any supplied prices uses a semantic Repair / Install / Maintain table; missing cells show a dash, never an invented price. Trades without prices use a linked three-column grid. Compact tightens rows and tiles; narrow containers stack the grid and label each price row. API order, headings, links and every service remain server-rendered. These stories use demonstration data only.' } } },
+  parameters: { layout: 'fullscreen', docs: { description: { component: 'One titled group per trade. Supplied prices use a semantic price table. Unpriced items use bordered cards with optional top-left icon badges and circular link arrows. Groups containing only nonclickable descriptions use a numbered two-column index. Title-only cards center their names. Mixed data retains each item’s actual content and link. Compact reduces spacing and badge sizes; narrow containers stack the table and the cards. Appearance and heading controls apply to every case. These stories use demonstration data only.' } } },
   render: ({ font, headingFont, backgroundColor, gradientStartColor, gradientEndColor, buttonRadius, density, motion, ...props }: StoryArgs) => (
     <BusinessSiteServices {...props} appearance={{ font, headingFont, backgroundColor, gradientStartColor, gradientEndColor, buttonRadius, density, motion }} />
   ),
@@ -74,10 +74,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Playground: Story = {}
-export const WithPrices: Story = {}
-export const WithoutPrices: Story = { args: { groups: unpriced } }
 export const Compact: Story = { args: { density: 'compact' } }
-export const CompactWithoutPrices: Story = { args: { groups: unpriced, density: 'compact' } }
 export const MixedTrades: Story = { args: { groups: [groups[0]!, unpriced[1]!, groups[2]!] } }
 export const PartialPrices: Story = { args: { groups: [{ ...groups[0]!, services: [groups[0]!.services[0]!, { ...groups[0]!.services[1]!, tiers: [] }] }] } }
 export const SingleTrade: Story = { args: { groups: [groups[0]!] } }
@@ -86,18 +83,59 @@ export const Dark: Story = { args: { backgroundColor: '#12171c' } }
 export const NoMotion: Story = { args: { motion: 'none' } }
 
 const descriptions = serviceDescriptionStoryGroups
-export const WithDescriptions: Story = { args: { groups: descriptions } }
-export const CompactWithDescriptions: Story = { args: { groups: descriptions, density: 'compact' } }
-export const WithIcons: Story = { args: { groups: descriptions.map(group => ({ ...group, services: group.services.map(service => ({ ...service, iconName: 'wrench' })) })) } }
-export const WithoutDescriptions: Story = { args: { groups: unpriced.map(group => ({ ...group, services: group.services.map(service => ({ ...service, summary: '' })) })) } }
 export const PricesWithDescriptions: Story = { args: { groups: [{ ...descriptions[0]!, services: descriptions[0]!.services.map((service, index) => ({
   ...service, tiers: index === 0 ? [{ label: 'Repair', value: '$100–$250' }] : [],
-})) }] } }
-export const LongDescriptions: Story = { args: { groups: [{ ...descriptions[0]!, services: descriptions[0]!.services.map(service => ({
-  ...service, summary: 'The full description is visible and wraps within the existing service layout. '.repeat(6),
 })) }] } }
 export const Empty: Story = { args: { groups: [] } }
 export const WithSectionHeading: Story = { args: { title: 'Our services', viewAll: { label: 'View all services', href: '/services' } } }
 export const Mobile: Story = { decorators: [(Story) => <div style={{ maxWidth: 390 }}><Story /></div>], args: { groups: [groups[0]!] } }
-export const MobileWithoutPrices: Story = { ...Mobile, args: { groups: unpriced } }
 export const MobileCompact: Story = { ...Mobile, args: { groups: [groups[0]!], density: 'compact' } }
+
+// Unpriced cards follow “Services section with descriptions”: title, summary, icon and link are each optional.
+const designServices: BusinessSiteServiceItem[] = [
+  ...descriptions[0]!.services,
+  { id: 'heater', title: 'Water heater repair and installation', summary: 'Restore reliable hot water with a repair or a replacement sized for your household. We explain efficiency, running costs and installation options before work begins.' },
+  { id: 'sewer', title: 'Sewer line services', summary: 'Find the cause of recurring backups with a careful inspection. Compare practical repair and replacement options, including the likely disruption to your property.' },
+  { id: 'filtration', title: 'Water filtration', summary: 'Discuss water quality concerns and find a filtration system that suits your home. Get clear advice on installation, filter changes and ongoing maintenance.' },
+]
+const designGroup = (services: BusinessSiteServiceItem[]): BusinessSiteServiceGroup[] => [{ id: 'plumbing', trade: 'Plumbing', services }]
+const linkedIcons = designGroup(designServices.map(service => ({ ...service, iconName: 'wrench', href: `/services/${service.id}` })))
+const descriptionsOnly = designGroup(designServices.map(({ id, title, summary }) => ({ id, title, summary: summary ?? '' })))
+const informationalIcons = designGroup(descriptionsOnly[0]!.services.map(service => ({ ...service, iconName: 'wrench' })))
+const titlesOnly = designGroup(designServices.map(({ id, title }) => ({ id, title })))
+const designArgs = { title: 'What we fix, install and maintain', intro: 'Explore our home services. Our team explains the options and helps you choose the right next step.', hideSingleGroupHeading: true }
+const mobileDesign: Story['decorators'] = [(Story) => <div style={{ maxWidth: 360 }}><Story /></div>]
+
+export const LinkedWithIcons: Story = { args: { ...designArgs, groups: linkedIcons } }
+export const InformationalWithIcons: Story = { args: { ...designArgs, groups: informationalIcons } }
+export const DescriptionsOnly: Story = { args: { ...designArgs, groups: descriptionsOnly } }
+export const OddDescriptionsOnly: Story = { args: { ...designArgs, groups: designGroup(descriptionsOnly[0]!.services.slice(0, 5)) } }
+export const SingleDescription: Story = { args: { ...designArgs, groups: designGroup(descriptionsOnly[0]!.services.slice(0, 1)) } }
+export const TitlesOnly: Story = { args: { ...designArgs, groups: titlesOnly } }
+export const LinkedTitlesOnly: Story = { args: { ...designArgs, groups: designGroup(designServices.map(({ id, title }) => ({ id, title, href: `/services/${id}` }))) } }
+export const CompactLinkedWithIcons: Story = { args: { ...LinkedWithIcons.args, density: 'compact' } }
+export const CompactInformationalWithIcons: Story = { args: { ...InformationalWithIcons.args, density: 'compact' } }
+export const CompactDescriptionsOnly: Story = { args: { ...DescriptionsOnly.args, density: 'compact' } }
+export const CompactOddDescriptionsOnly: Story = { args: { ...OddDescriptionsOnly.args, density: 'compact' } }
+export const CompactTitlesOnly: Story = { args: { ...TitlesOnly.args, density: 'compact' } }
+export const MobileLinkedWithIcons: Story = { decorators: mobileDesign, args: { ...LinkedWithIcons.args } }
+export const MobileInformationalWithIcons: Story = { decorators: mobileDesign, args: { ...InformationalWithIcons.args } }
+export const MobileDescriptionsOnly: Story = { decorators: mobileDesign, args: { ...DescriptionsOnly.args } }
+export const MobileOddDescriptionsOnly: Story = { decorators: mobileDesign, args: { ...OddDescriptionsOnly.args } }
+export const MobileTitlesOnly: Story = { decorators: mobileDesign, args: { ...TitlesOnly.args } }
+export const MobileLinkedTitlesOnly: Story = { decorators: mobileDesign, args: { ...LinkedTitlesOnly.args } }
+export const MobileCompactLinkedWithIcons: Story = { decorators: mobileDesign, args: { ...CompactLinkedWithIcons.args } }
+export const MobileCompactInformationalWithIcons: Story = { decorators: mobileDesign, args: { ...CompactInformationalWithIcons.args } }
+export const MobileCompactDescriptionsOnly: Story = { decorators: mobileDesign, args: { ...CompactDescriptionsOnly.args } }
+export const MobileCompactOddDescriptionsOnly: Story = { decorators: mobileDesign, args: { ...CompactOddDescriptionsOnly.args } }
+export const MobileCompactTitlesOnly: Story = { decorators: mobileDesign, args: { ...CompactTitlesOnly.args } }
+export const MixedContent: Story = { args: { ...designArgs, groups: designGroup([
+  linkedIcons[0]!.services[0]!, informationalIcons[0]!.services[1]!, descriptionsOnly[0]!.services[2]!,
+  titlesOnly[0]!.services[3]!, { ...titlesOnly[0]!.services[4]!, href: '/services/sewer' },
+  { ...descriptionsOnly[0]!.services[5]!, image: { src: '/demo-assets/hero-example-service.svg', alt: 'Home service illustration', width: 48, height: 48 } },
+]) } }
+export const DarkDescriptionsOnly: Story = { args: { ...DescriptionsOnly.args, backgroundColor: '#12171c' } }
+export const LongDescriptions: Story = { args: { ...designArgs, groups: designGroup(linkedIcons[0]!.services.slice(0, 3).map(service => ({
+  ...service, summary: 'The full description is visible and wraps within the card. '.repeat(6),
+}))) } }
+export const AlternatePaletteWithIcons: Story = { args: { ...LinkedWithIcons.args, backgroundColor: '#fff8ee', gradientStartColor: '#17392f', gradientEndColor: '#416951' } }
