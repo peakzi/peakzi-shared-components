@@ -50,7 +50,7 @@ describe('service description compatibility', () => {
     ] }]} />)
     expect(container.querySelector('.pz-business-services__summary')).toBeNull()
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3)
-    for (const copy of container.querySelectorAll('.pz-business-services__card-copy')) expect(copy.children).toHaveLength(1)
+    for (const card of container.querySelectorAll('.pz-business-services__card')) expect(card.children).toHaveLength(1)
   })
 
   it('escapes descriptions in server HTML rather than interpreting supplied markup', () => {

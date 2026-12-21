@@ -1,27 +1,102 @@
 .pz-business-services ul.pz-business-services__grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5);
   margin: 0; padding: 0; list-style: none;
 }
 .pz-business-services__grid > li { min-width: 0; margin: 0; }
 .pz-business-services .pz-business-services__card {
-  display: flex; align-items: flex-start; gap: 12px;
-  min-width: 0; min-height: 64px; height: 100%; padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--pz-business-services-text) 16%, transparent);
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4);
+  min-width: 0; min-height: var(--space-16); height: 100%; padding: var(--space-6);
+  border: calc(var(--space-1) / 4) solid var(--pz-business-services-border);
   border-radius: var(--pz-business-services-radius);
   background: var(--pz-business-services-background); color: var(--pz-business-services-text);
-  font-size: 14px; text-decoration: none; box-sizing: border-box;
+  font-size: var(--text-lg); text-align: left; text-decoration: none; box-sizing: border-box;
 }
-.pz-business-services__arrow { flex: none; align-self: center; color: var(--pz-business-services-accent); }
-.pz-business-services a.pz-business-services__card:hover {
-  border-color: var(--pz-business-services-accent);
-  background: color-mix(in srgb, var(--pz-business-services-text) 4%, var(--pz-business-services-background));
+.pz-business-services__card-top { display: flex; align-items: center; gap: var(--space-3); width: 100%; }
+.pz-business-services__card-top .pz-business-services__card-title { flex: 1; min-width: 0; }
+.pz-business-services__card-top .pz-business-services__item-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--space-12); height: var(--space-12);
+  border-radius: var(--pz-business-services-radius);
+  background: var(--pz-business-services-tint); color: var(--pz-business-services-readable-accent);
 }
-.pz-business-services[data-density='compact'] .pz-business-services__card { min-height: 44px; padding: 8px 12px; font-size: 14px; }
-@container (max-width: 900px) {
+.pz-business-services__card-top .pz-business-services__item-icon svg { width: var(--space-6); height: var(--space-6); }
+.pz-business-services__arrow {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; margin-left: auto;
+  width: calc(var(--space-8) + var(--space-1)); height: calc(var(--space-8) + var(--space-1));
+  border: calc(var(--space-1) / 4) solid var(--pz-business-services-border);
+  border-radius: var(--radius-full); color: var(--pz-business-services-readable-accent);
+  transition: transform var(--pz-business-motion-fast, 0ms) var(--ease-out);
+}
+.pz-business-services .pz-business-services__card .pz-business-services__card-title { line-height: 1.2; letter-spacing: -.015em; }
+.pz-business-services__card .pz-business-services__summary {
+  width: 100%; color: var(--pz-business-services-secondary); font-size: var(--text-base); line-height: var(--leading-relaxed);
+}
+// With no description or visual, the name remains centered even with a link arrow.
+.pz-business-services .pz-business-services__card[data-title-only] {
+  align-items: center; justify-content: center; padding-inline: var(--space-16); text-align: center;
+}
+.pz-business-services__card[data-title-only] .pz-business-services__arrow {
+  position: absolute; inset-block: 0; right: var(--space-3); margin-block: auto;
+}
+.pz-business-services a.pz-business-services__card:is(:hover, :focus-visible) { border-color: var(--pz-business-services-readable-accent); }
+.pz-business-services a.pz-business-services__card:is(:hover, :focus-visible) .pz-business-services__arrow {
+  background: var(--pz-business-services-readable-accent); color: var(--pz-business-services-on-accent);
+  border-color: var(--pz-business-services-readable-accent);
+}
+// The whole arrow button nudges right; vertical alignment never uses transform.
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .pz-business-services[data-motion='subtle'] a.pz-business-services__card:is(:hover, :focus-visible) .pz-business-services__arrow {
+    transform: translateX(calc(var(--space-1) / 2));
+  }
+}
+// Description-only, noninteractive groups follow the draft's two-column index.
+.pz-business-services ul.pz-business-services__grid[data-presentation='index'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;
+}
+// Each real item owns its edges; the grid never outlines an empty final cell.
+.pz-business-services__grid[data-presentation='index'] > li { border-top: calc(var(--space-1) / 4) solid var(--pz-business-services-border); }
+.pz-business-services__grid[data-presentation='index'] > li:nth-child(odd) { border-right: calc(var(--space-1) / 4) solid var(--pz-business-services-border); }
+// The last item in each of the two columns closes its own column.
+.pz-business-services__grid[data-presentation='index'] > li:nth-last-child(-n+2) { border-bottom: calc(var(--space-1) / 4) solid var(--pz-business-services-border); }
+.pz-business-services .pz-business-services__grid[data-presentation='index'] .pz-business-services__card {
+  gap: var(--space-3); padding: var(--space-8) var(--space-12) var(--space-10) 0;
+  border: 0; border-radius: 0; font-size: var(--text-xl);
+}
+.pz-business-services__grid[data-presentation='index'] > li:nth-child(even) .pz-business-services__card { padding-right: 0; padding-left: var(--space-12); }
+.pz-business-services__grid[data-presentation='index'] .pz-business-services__card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: var(--space-10); height: calc(var(--space-1) / 2);
+  background: var(--pz-business-services-readable-accent);
+}
+.pz-business-services__grid[data-presentation='index'] > li:nth-child(even) .pz-business-services__card::before { left: var(--space-12); }
+.pz-business-services__grid[data-presentation='index'] .pz-business-services__card-top { align-items: baseline; }
+.pz-business-services__number {
+  flex: none; color: var(--pz-business-services-readable-accent); font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-wide);
+}
+.pz-business-services[data-density='compact'] {
+  --pz-business-services-index-padding: var(--space-6);
+  ul.pz-business-services__grid { gap: var(--space-3); }
+  .pz-business-services__card { min-height: var(--space-12); padding: var(--space-4); gap: var(--space-3); font-size: var(--text-base); }
+  .pz-business-services__card[data-title-only] { padding-inline: var(--space-16); }
+  .pz-business-services__card-top .pz-business-services__item-icon { width: var(--space-8); height: var(--space-8); }
+  .pz-business-services__card-top .pz-business-services__item-icon svg { width: var(--space-5); height: var(--space-5); }
+  .pz-business-services__grid[data-presentation='index'] { gap: 0; }
+  .pz-business-services__grid[data-presentation='index'] .pz-business-services__card {
+    gap: var(--space-2); padding-block: var(--space-6); font-size: var(--text-lg);
+  }
+}
+@container (max-width: 1000px) {
   .pz-business-services ul.pz-business-services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@container (max-width: 620px) {
+@container (max-width: 820px) {
+  .pz-business-services ul.pz-business-services__grid[data-presentation='index'] { grid-template-columns: minmax(0, 1fr); }
+  .pz-business-services__grid[data-presentation='index'] > li:nth-child(n) { border-right: 0; border-bottom: 0; }
+  .pz-business-services__grid[data-presentation='index'] > li:last-child { border-bottom: calc(var(--space-1) / 4) solid var(--pz-business-services-border); }
+  .pz-business-services .pz-business-services__grid[data-presentation='index'] > li:nth-child(n) .pz-business-services__card {
+    padding: var(--pz-business-services-index-padding, var(--space-8)) 0; font-size: var(--text-lg);
+  }
+  .pz-business-services__grid[data-presentation='index'] > li:nth-child(n) .pz-business-services__card::before { left: 0; }
+}
+@container (max-width: 680px) {
   .pz-business-services ul.pz-business-services__grid { grid-template-columns: minmax(0, 1fr); }
-  .pz-business-services .pz-business-services__card { min-height: 56px; padding: 14px; }
-  .pz-business-services[data-density='compact'] .pz-business-services__card { min-height: 48px; padding: 10px 12px; }
 }

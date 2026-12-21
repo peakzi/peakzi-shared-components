@@ -95,6 +95,26 @@ describe('independent nested headings', () => {
     expect(heading(pricing,'Included').tagName).toBe('H5')
     expect(heading(pricing,'Raises the price').tagName).toBe('H5')
   })
+  it.each(['h2','h3','h4','h5','h6',2,3,4,5,6] as const)('forwards %s to every unpriced service card layout', level => {
+    const expected = typeof level === 'number' ? `H${level}` : level.toUpperCase()
+    const layouts = {
+      cards: [{ id: 'item', title: 'Item', summary: 'Summary', iconName: 'wrench', href: '/item' }],
+      index: [{ id: 'item', title: 'Item', summary: 'Summary' }],
+      titleOnly: [{ id: 'item', title: 'Item', href: '/item' }],
+    }
+    for (const services of Object.values(layouts)) {
+      const render = (itemHeadingLevel?: typeof level) => markup(<BusinessSiteServices title="Section" headingLevel="h2" tradeHeadingLevel="h3"
+        itemHeadingLevel={itemHeadingLevel} groups={[{ id: 'trade', trade: 'Trade', services }]} />)
+      const node = render(level)
+      expect(heading(node,'Item').tagName).toBe(expected)
+      expect(heading(node,'Item').className).toBe(heading(render(),'Item').className)
+      expect(heading(render(),'Item').tagName).toBe('H3')
+      expect(heading(node).tagName).toBe('H2')
+      expect(heading(node,'Trade').tagName).toBe('H3')
+    }
+    const invalid = markup(<BusinessSiteServices groups={[{ id: 'trade', trade: 'Trade', services: layouts.index }]} itemHeadingLevel={'h1' as never} />)
+    expect(heading(invalid,'Item').tagName).toBe('H3')
+  })
   it.each(['h2','h3','h4','h5','h6'] as const)('forwards %s to every blog layout, FAQ question/CTA and content context', level => {
     for (const layout of ['featured','grid'] as const) {
       const node = markup(<BusinessSiteBlogs title="Section" items={blogs} layout={layout} headingLevel="h2" itemHeadingLevel={level} />)

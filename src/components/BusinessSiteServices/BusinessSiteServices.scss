@@ -37,7 +37,7 @@
 .pz-business-services__card-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
 .pz-business-services .pz-business-services__card-title {
   display: block; margin: 0; color: inherit; font-family: var(--pz-business-services-heading-font);
-  font-size: inherit; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere;
+  font-size: inherit; font-weight: var(--weight-semibold); line-height: 1.4; overflow-wrap: anywhere;
 }
 .pz-business-services__summary { margin: 0; font-size: 13px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
 .pz-business-services__image { width: 48px; height: 48px; object-fit: cover; border-radius: var(--pz-business-services-radius); flex: none; }
